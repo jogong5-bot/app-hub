@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>앱 모아보기</title>
+<meta name="description" content="내 웹앱과 아티팩트를 한곳에 모아 둔 목록">
+<meta name="apple-mobile-web-app-title" content="모아보기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161B" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icons/hub-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/hub-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>앱 모아보기</h1>
+      <p class="sub">누르면 열리고, 하나만 홈 화면에 둘 수도 있어요</p>
+    </div>
+    <div class="count" id="count" aria-label="앱 수">–</div>
+  </header>
+
+  <input class="search" id="q" type="search" placeholder="이름이나 설명으로 찾기" autocomplete="off" aria-label="앱 찾기">
+
+  <div class="chips" role="group" aria-label="종류로 보기">
+    <button class="chip" data-kind="all" aria-pressed="true">전체<span></span></button>
+    <button class="chip" data-kind="web" aria-pressed="false">늘 열림<span></span></button>
+    <button class="chip" data-kind="homepc" aria-pressed="false">집 PC<span></span></button>
+    <button class="chip" data-kind="artifact" aria-pressed="false">아티팩트<span></span></button>
+  </div>
+
+  <ul class="grid" id="list"></ul>
+  <p class="empty" id="empty" hidden>맞는 앱이 없어요</p>
+
+  <details class="archive" id="archive">
+    <summary id="archive-title">보관함</summary>
+    <ul class="grid" id="archive-list"></ul>
+  </details>
+
+  <p class="foot">새 앱은 <code>apps.json</code> 한 곳에만 적어요</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "덤벨",
+  "short_name": "덤벨",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#2F6FDB",
+  "theme_color": "#2F6FDB",
+  "icons": [
+    {
+      "src": "../../icons/dumbbell-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/dumbbell-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

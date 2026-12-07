@@ -1,0 +1,21 @@
+{
+  "name": "무인 저토큰 작업 후보",
+  "short_name": "무인 저토큰 작업 후보",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#55657A",
+  "theme_color": "#55657A",
+  "icons": [
+    {
+      "src": "../../icons/low-token-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/low-token-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

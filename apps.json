@@ -1,0 +1,214 @@
+{
+  "hub": {
+    "name": "앱 모아보기",
+    "short_name": "모아보기",
+    "emoji": "🧺",
+    "color": "#1F2A44"
+  },
+  "apps": [
+    {
+      "id": "tokyo",
+      "name": "도쿄 여행 앱",
+      "emoji": "🗼",
+      "color": "#E4572E",
+      "kind": "web",
+      "url": "https://tokyo-c0b420.pages.dev",
+      "desc": "도쿄 여행 일정·지도·준비물을 한 화면에",
+      "project": "tokyo",
+      "status": "active"
+    },
+    {
+      "id": "dumbbell",
+      "name": "덤벨",
+      "emoji": "💪",
+      "color": "#2F6FDB",
+      "kind": "web",
+      "url": "https://jogong5-bot.github.io/Dumbell/",
+      "desc": "오늘 할 덤벨 운동과 기록",
+      "project": "fool",
+      "status": "active"
+    },
+    {
+      "id": "fool",
+      "name": "Fool",
+      "emoji": "🥗",
+      "color": "#2E9E5B",
+      "kind": "web",
+      "url": "https://jogong5-bot.github.io/Dumbell/food/",
+      "desc": "식단 기록 (덤벨과 같은 저장소)",
+      "project": "fool",
+      "status": "active"
+    },
+    {
+      "id": "team",
+      "name": "팀 현황",
+      "emoji": "📊",
+      "color": "#5B4FCF",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8790",
+      "desc": "작업자·할 일 현황. 흐름 지도는 안의 /flow 탭에",
+      "project": "temp1",
+      "status": "active"
+    },
+    {
+      "id": "haocafe",
+      "name": "하오카페",
+      "emoji": "☕",
+      "color": "#9A6234",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8791/",
+      "desc": "코디·장소 두 탭으로 보는 카페 트렌드",
+      "project": "ootd-cafe-watch",
+      "status": "active"
+    },
+    {
+      "id": "musicbox",
+      "name": "뮤직박스",
+      "emoji": "🎵",
+      "color": "#D1406F",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8795/",
+      "desc": "새로 발견한 곡 듣기",
+      "project": "music-player",
+      "status": "active"
+    },
+    {
+      "id": "home-reset",
+      "name": "우리 집 되찾기",
+      "emoji": "🧹",
+      "color": "#2A9D8F",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/Se9cn8Y6j4WHNV5GZ5PmQd",
+      "desc": "집 정리 계획과 체크리스트",
+      "project": "home-cleaning",
+      "status": "active"
+    },
+    {
+      "id": "xmas-dinner",
+      "name": "성탄 저녁 고르기",
+      "emoji": "🍷",
+      "color": "#B23A48",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/8rahqYe3NRUexkz7RTfWZo",
+      "desc": "12/25 저녁 식당 후보 비교",
+      "project": "buy-reminder",
+      "status": "active"
+    },
+    {
+      "id": "schedule",
+      "name": "내 일정 비서",
+      "emoji": "📅",
+      "color": "#3D6FA8",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/JtsKS8SckHMyKgBCiPGZ4a",
+      "desc": "12/25 일정과 예약 결과 정리",
+      "project": "buy-reminder",
+      "status": "active"
+    },
+    {
+      "id": "our-xmas",
+      "name": "우리의 크리스마스",
+      "emoji": "🎄",
+      "color": "#1E7A46",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/Q8SBUUMe7UYrXrPDv2bZ8R",
+      "desc": "둘이 보내는 크리스마스 계획",
+      "project": "date-seongsin",
+      "status": "active"
+    },
+    {
+      "id": "hwp-reels",
+      "name": "HWP 교재 릴스 v2",
+      "emoji": "🎬",
+      "color": "#6D4AA8",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/9wQA7aQkM6H4W4ZannqjKh",
+      "desc": "교재 소개 릴스 영상 미리보기",
+      "project": "temp02",
+      "status": "active"
+    },
+    {
+      "id": "low-token",
+      "name": "무인 저토큰 작업 후보",
+      "emoji": "🤖",
+      "color": "#55657A",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/GhHDMdRRNnA59hsXoEWunn",
+      "desc": "PC가 알아서 돌릴 작은 작업 후보 모음",
+      "project": "low-token-jobs",
+      "status": "active"
+    },
+    {
+      "id": "haocafe-snapshot",
+      "name": "하오카페 1년 스냅샷",
+      "emoji": "☕",
+      "color": "#9A6234",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/84HkE12sWVjTnpvJaANpnS",
+      "desc": "12/06에 찍어 둔 하오카페 화면",
+      "project": "ootd-cafe-watch",
+      "status": "archive",
+      "archive_reason": "하오카페 웹앱과 내용이 겹쳐요"
+    },
+    {
+      "id": "musicbox-today",
+      "name": "뮤직박스 오늘의 곡",
+      "emoji": "🎵",
+      "color": "#D1406F",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/2Zs4epHQ7gEDvxUzJDdsF8",
+      "desc": "12/06에 찍어 둔 오늘의 곡",
+      "project": "music-player",
+      "status": "archive",
+      "archive_reason": "뮤직박스 웹앱과 내용이 겹쳐요"
+    },
+    {
+      "id": "gamdo-old",
+      "name": "감도 옷 카페 트렌드",
+      "emoji": "👗",
+      "color": "#8C7A6B",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/LwnwcSKSuiYjg1TjGPhs43",
+      "desc": "하오카페 스냅샷 이전 판",
+      "project": "ootd-cafe-watch",
+      "status": "archive",
+      "archive_reason": "옛 버전이에요"
+    },
+    {
+      "id": "seongbuk-date",
+      "name": "성북 성수 데이트",
+      "emoji": "💑",
+      "color": "#C8553D",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/G2JU6GrKGQ87o8jfpN6FSn",
+      "desc": "12/06 데이트 코스",
+      "project": "date-seongsin",
+      "status": "archive",
+      "archive_reason": "지난 일정이에요 (12/06)"
+    },
+    {
+      "id": "seongsu-shops",
+      "name": "성수 소품샵 동선",
+      "emoji": "🛍️",
+      "color": "#B5838D",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/16WFDPbitPMMwFZQSBUpNH",
+      "desc": "12/06 소품샵 도는 순서",
+      "project": "date-seongsin",
+      "status": "archive",
+      "archive_reason": "지난 일정이에요 (12/06)"
+    },
+    {
+      "id": "cleanup-guide",
+      "name": "아티팩트 정리 안내",
+      "emoji": "🧾",
+      "color": "#6C757D",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/UmWsbFMDbUjPzEYB5hmnp3",
+      "desc": "다른 계정 아티팩트 지우는 방법 안내",
+      "project": "temp1",
+      "status": "archive",
+      "archive_reason": "정리할 때만 잠깐 쓰는 임시 안내예요"
+    }
+  ]
+}
