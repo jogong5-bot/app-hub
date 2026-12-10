@@ -1,0 +1,21 @@
+{
+  "name": "예일 포스터 틀",
+  "short_name": "예일 포스터 틀",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#2A9D8F",
+  "theme_color": "#2A9D8F",
+  "icons": [
+    {
+      "src": "../../icons/yls-poster-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/yls-poster-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

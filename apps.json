@@ -73,6 +73,17 @@
       "status": "active"
     },
     {
+      "id": "yls-poster",
+      "name": "예일 포스터 틀",
+      "emoji": "🖼️",
+      "color": "#2A9D8F",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/yls-poster/",
+      "desc": "학원 포스터·카드뉴스 만들기",
+      "project": "자동",
+      "status": "active"
+    },
+    {
       "id": "video-notes",
       "name": "영상 모음",
       "emoji": "🎬",
