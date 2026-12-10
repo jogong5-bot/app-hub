@@ -1,6 +1,6 @@
 {
-  "name": "취향 피드",
-  "short_name": "취향 피드",
+  "name": "tongue",
+  "short_name": "tongue",
   "start_url": "./?go=1",
   "scope": "./",
   "display": "browser",
