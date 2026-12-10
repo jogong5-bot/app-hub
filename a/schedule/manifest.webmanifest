@@ -1,6 +1,6 @@
 {
-  "name": "내 일정 비서",
-  "short_name": "내 일정 비서",
+  "name": "옛 일정 비서",
+  "short_name": "옛 일정 비서",
   "start_url": "./?go=1",
   "scope": "./",
   "display": "browser",

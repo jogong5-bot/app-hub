@@ -1,0 +1,21 @@
+{
+  "name": "뮤직박스 오늘의 곡",
+  "short_name": "뮤직박스 오늘의 곡",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#D1406F",
+  "theme_color": "#D1406F",
+  "icons": [
+    {
+      "src": "../../icons/musicbox-today-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/musicbox-today-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

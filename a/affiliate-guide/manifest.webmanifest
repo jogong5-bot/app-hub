@@ -1,0 +1,21 @@
+{
+  "name": "제휴 채널 준비 안내",
+  "short_name": "제휴 채널 준비 안내",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#8A6D3B",
+  "theme_color": "#8A6D3B",
+  "icons": [
+    {
+      "src": "../../icons/affiliate-guide-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/affiliate-guide-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

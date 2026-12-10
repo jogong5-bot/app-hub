@@ -224,11 +224,10 @@ def main():
     write_icons("hub", hub["color"], hub["emoji"], hub["name"])
     for a in apps:
         write_icons(a["id"], a["color"], a["emoji"], a["name"])
-        if a["status"] == "active":
-            write_launcher(a)
+        write_launcher(a)  # 보관한 앱도 만듦: 이미 홈 화면에 둔 아이콘이 깨지지 않게
     write_hub_manifest(hub)
     active = sum(a["status"] == "active" for a in apps)
-    print(f"완료: 앱 {active}개 + 보관 {len(apps) - active}개, 아이콘 {len(apps) + 1}세트, 바로가기 {active}개")
+    print(f"완료: 앱 {active}개 + 보관 {len(apps) - active}개, 아이콘 {len(apps) + 1}세트, 바로가기 {len(apps)}개")
 
 
 if __name__ == "__main__":

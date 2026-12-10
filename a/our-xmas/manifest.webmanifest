@@ -1,6 +1,6 @@
 {
-  "name": "우리의 크리스마스",
-  "short_name": "우리의 크리스마스",
+  "name": "옛 크리스마스 일정",
+  "short_name": "옛 크리스마스 일정",
   "start_url": "./?go=1",
   "scope": "./",
   "display": "browser",
