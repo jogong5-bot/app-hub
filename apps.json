@@ -73,6 +73,17 @@
       "status": "active"
     },
     {
+      "id": "flow",
+      "name": "Flow",
+      "emoji": "🌊",
+      "color": "#2A9D8F",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/flow/",
+      "desc": "작업 중인 곡을 최신순으로 듣기",
+      "project": "자동",
+      "status": "active"
+    },
+    {
       "id": "yls-poster",
       "name": "예일 포스터 틀",
       "emoji": "🖼️",

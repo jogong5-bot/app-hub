@@ -1,0 +1,21 @@
+{
+  "name": "Flow",
+  "short_name": "Flow",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#2A9D8F",
+  "theme_color": "#2A9D8F",
+  "icons": [
+    {
+      "src": "../../icons/flow-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/flow-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
