@@ -17,9 +17,9 @@
 - 못 찾는 것: 집 PC 웹앱, Cloudflare Pages, Claude Docs → 손으로. 켜기 `install.ps1` / 끄기 `Unregister-ScheduledTask AppHubCollect -Confirm:$false`
 
 ## 집 PC 웹앱 서버 (12/10, 아티팩트 11개를 옮김)
-- `serve.py` = http://100.72.175.24:8801/<앱 id>/ (Tailscale 안에서만). apps.json에 `src`(프로젝트 폴더 기준 HTML)가 있는 앱을 보여 줌. 원본만 고치면 바로 반영, 올리기 없음.
+- `serve.py` = http://100.72.175.24:8801/<앱 id>/ (Tailscale 안에서만). `.collect/pages.json`(비공개, id → 원본 HTML 경로)에 있는 페이지를 보여 줌. 원본만 고치면 바로 반영, 올리기 없음.
 - 예약 작업 `AppHubServe`: 로그인할 때 켜고, 꺼지면 10분 안에 다시 켬. serve.py를 고치면 작업을 껐다 켜야 반영.
-- 새로 넣기: apps.json에 kind homepc + url `http://100.72.175.24:8801/<id>/` + src → build.py → 커밋·push.
+- **앞으로 새 페이지도 이쪽이 기본**(12/10 사용자): `python -I add.py <페이지.html> --id <영어이름>` 한 번 → 주소 바로 열림 + collect.py가 모아보기에 넣고 push. 규칙은 CLAUDE.md 2번·team SKILL.md '페이지 올리기'.
 - 옛 아티팩트는 안 지움(더 안 고침). 되돌리기: apps.json을 커밋 1a1ea06 것으로.
 - 일정·통장은 개인 정보라 GitHub Pages로 옮기지 말 것. 남에게 보여 줄 페이지는 아티팩트나 공개 웹앱으로.
 

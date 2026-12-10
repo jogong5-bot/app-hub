@@ -131,6 +131,12 @@ def main():
             added.append(entry("web-" + url.rstrip("/").rsplit("/", 1)[1].lower(), title,
                                "🌐", "web", url, f"{today}에 만든 웹앱"))
 
+    local = LOCAL / "pages.json"       # add.py로 올린 집 PC 웹앱
+    for id_, p in (json.loads(local.read_text(encoding="utf-8")) if local.exists() else {}).items():
+        url = f"http://100.72.175.24:8801/{id_}/"
+        if not p.get("hidden") and url.rstrip("/") not in known and url not in seen:
+            added.append(entry(id_, p["name"], p.get("emoji") or "📄", "homepc", url, p.get("desc") or f"{today}에 만든 페이지"))
+
     for e in added:                    # 같은 종류 맨 앞에
         i = next((i for i, a in enumerate(apps) if a["kind"] == e["kind"] and a["status"] == "active"), 0)
         apps.insert(i, e)

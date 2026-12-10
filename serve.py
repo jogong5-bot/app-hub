@@ -1,8 +1,8 @@
-"""apps.json에서 src가 있는 앱을 집 PC 웹앱으로 보여 주는 작은 서버(Tailscale 안에서만 열림, 토큰 0).
+"""add.py로 올린 페이지(.collect/pages.json)를 집 PC 웹앱으로 보여 주는 작은 서버(Tailscale 안에서만 열림, 토큰 0).
 
 주소: http://100.72.175.24:8801/<앱 id>/   예약 작업 AppHubServe가 늘 켜 둠(install.ps1)
 원본 파일을 열 때마다 새로 읽으므로, 파일만 고치면 바로 반영(올리기 없음).
-  apps.json: "src": 프로젝트 폴더 기준 HTML 경로, "files": {"이름": "경로"} = 그 앱 주소 밑에 같이 열 파일
+  pages.json: "src": 프로젝트 폴더 기준 HTML 경로, "files": {"이름": "경로"} = 그 앱 주소 밑에 같이 열 파일
   src 파일과 같은 폴더의 그림·영상도 열림. 그 밖의 파일은 안 열림.
 """
 import html
@@ -23,8 +23,8 @@ MEDIA = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".mp4", ".webm", ".mp
 
 
 def apps():
-    data = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
-    return {a["id"]: a for a in data["apps"] if a.get("src")}
+    data = json.loads((ROOT / ".collect" / "pages.json").read_text(encoding="utf-8"))
+    return {k: {"id": k, **v} for k, v in data.items()}
 
 
 def page(a, src):
@@ -44,7 +44,7 @@ def page(a, src):
 
 def manifest(a):
     return json.dumps({"name": a["name"], "short_name": a["name"], "start_url": "./", "scope": "./", "display": "standalone",
-                       "background_color": "#FFFFFF", "theme_color": a["color"],
+                       "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
                        "icons": [{"src": f"icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png"} for s in (192, 512)]},
                       ensure_ascii=False)
 
