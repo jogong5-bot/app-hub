@@ -1,9 +1,16 @@
-✅ 완료
+# 목표: '내 일정' 아티팩트를 웹앱으로, 나머지도 웹앱이 나은지 답 / 상태: 남은 필수 1개(시작 전) — 12/10
+
+## 다음 할 일
+1. [Claude] 12/10 사용자 디스코드: "내 일정 아티팩트야? 웹앱으로 수정해줘. 걍다 웹앱으론 안데나 토큰 낭비인가"
+   - 확인된 사실: 내 일정 = 아티팩트 맞음(https://claude.ai/artifact/6s4xjKZxCZ29dn1X21hA58). 원본 `../buy-reminder/app/index.html`(39KB, scripts/app_template.html + build_app.py로 만듦, window.claude 쓰는 곳 1군데 = 비 예보 weather/now). 비는 scripts/app_rain.py가 하루 3번 확인해 바뀌면 Claude 채팅을 열어 넣음 → 웹앱이면 파일만 쓰면 돼 토큰 0.
+   - 토큰 답: 웹앱이 낭비 아님, 오히려 적게 듦(고칠 때마다 올리는 절차·비 갱신 채팅이 없어짐).
+   - 주의: 일정은 개인 정보라 공개 GitHub Pages 금지 → 집 PC 서버(Tailscale 100.72.175.24, 쓰는 포트 8790·8791·8795·8797·8800 피함)가 기본. `../buy-reminder`는 다른 채팅이 고치는 중일 수 있으니 git status 먼저.
+   - 나머지 아티팩트: 로컬 원본 HTML이 있는 것은 같은 서버 하나로 같이 보여 주는 안(팀 별지도 ../team-view/sky/out, 케이크·저녁·통장 ../buy-reminder/app/*.html 등). apps.json 주소 바꾸고 build.py → 커밋·push. collect.py가 옛 아티팩트 주소를 새것으로 다시 넣지 않게 state.json seen에 넣기.
 
 # 앱 모아보기 — 인수인계 (2026-12-10)
 
 - 주소: https://jogong5-bot.github.io/app-hub/ (GitHub Pages, 공개 저장소 jogong5-bot/app-hub, master)
-- 지금 앱 19개 + 보관함 7개 (12/10 모으기: 아티팩트 목록 = Artifact list, 설명 문구는 지난 채팅 기록의 publish description에서)
+- 지금 앱 19개 + 보관함 7개
 
 ## 새 앱 넣는 법
 1. `apps.json`에 항목 하나 추가 (안 쓰면 지우지 말고 `"status": "archive"` + `"archive_reason"`)
