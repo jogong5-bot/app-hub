@@ -99,121 +99,135 @@
       "name": "내 일정",
       "emoji": "📅",
       "color": "#3D6FA8",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/6s4xjKZxCZ29dn1X21hA58",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/my-schedule/",
       "desc": "오늘·주·월·연으로 보는 일정",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "src": "buy-reminder/app/index.html",
+      "files": {
+        "rain.json": "buy-reminder/data/weather/app_rain.json"
+      }
     },
     {
       "id": "eve-cake",
       "name": "이브 케이크",
       "emoji": "🎂",
       "color": "#D9778B",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/LFFy2ymMDJBtdAoRYiL1uq",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/eve-cake/",
       "desc": "12/24 크리스마스 케이크 후보 비교",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "src": "buy-reminder/app/cake_1224.html"
     },
     {
       "id": "xmas-dinner-v2",
       "name": "성탄 저녁 다시 고르기",
       "emoji": "🍽️",
       "color": "#A33A4A",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/Eh1hGLwGEpvPXxgoVtw812",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/xmas-dinner-v2/",
       "desc": "12/25 저녁 후보 세 곳 비교",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "src": "buy-reminder/app/dinner_1225_v2.html"
     },
     {
       "id": "bank-setup",
       "name": "통장 하나로 모으기",
       "emoji": "👛",
       "color": "#2F7D6B",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/MSbcUSZ3gM5ehP49P2TSZs",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/bank-setup/",
       "desc": "휴대폰으로 따라 하는 설정 안내",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "src": "buy-reminder/app/bank_setup_1210.html"
     },
     {
       "id": "chiikawa-9090",
       "name": "9090 치이카와 고르기",
       "emoji": "🎁",
       "color": "#E59BB0",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/NTUtygLtFv1r6WrtfYGpwD",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/chiikawa-9090/",
       "desc": "9090 × 치이카와 2탄 후보 고르기",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "src": "buy-reminder/data/chiikawa_9090/report.html"
     },
     {
       "id": "home-reset",
       "name": "우리 집 되찾기",
       "emoji": "🧹",
       "color": "#2A9D8F",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/Se9cn8Y6j4WHNV5GZ5PmQd",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/home-reset/",
       "desc": "집 정리 계획과 체크리스트",
       "project": "home-cleaning",
-      "status": "active"
+      "status": "active",
+      "src": "home-cleaning/plan.html"
     },
     {
       "id": "hwp-reels",
       "name": "HWP 교재 릴스 v2",
       "emoji": "🎬",
       "color": "#6D4AA8",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/9wQA7aQkM6H4W4ZannqjKh",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/hwp-reels/",
       "desc": "교재 소개 릴스 영상 미리보기",
       "project": "temp02",
-      "status": "active"
+      "status": "active",
+      "src": "temp02/output/artifact_v2/index.html"
     },
     {
       "id": "low-token",
       "name": "무인 저토큰 작업 후보",
       "emoji": "🤖",
       "color": "#55657A",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/GhHDMdRRNnA59hsXoEWunn",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/low-token/",
       "desc": "PC가 알아서 돌릴 작은 작업 후보 모음",
       "project": "low-token-jobs",
-      "status": "active"
+      "status": "active",
+      "src": "low-token-jobs/proposal.html"
     },
     {
       "id": "star-map",
       "name": "팀 별지도",
       "emoji": "✨",
       "color": "#3B3F8C",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/MQrmQsKUeYX34foJaFPYjC",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/star-map/",
       "desc": "팀 작업 과정을 별지도로 보는 맛보기",
       "project": "team-view",
-      "status": "active"
+      "status": "active",
+      "src": "team-view/sky/out/index.html"
     },
     {
       "id": "reels-first3",
       "name": "릴스 첫 영상 3개",
       "emoji": "📱",
       "color": "#C2557A",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/7W7zPbaVxtgxUo6Xn29TyS",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/reels-first3/",
       "desc": "처음 만든 릴스 영상 모음",
       "project": "temp01",
-      "status": "active"
+      "status": "active",
+      "src": "temp01/reels/preview/reels-first3.html"
     },
     {
       "id": "affiliate-guide",
       "name": "제휴 채널 준비 안내",
       "emoji": "🧭",
       "color": "#8A6D3B",
-      "kind": "artifact",
-      "url": "https://claude.ai/artifact/By9LUKkxqihy1qFUhh79qE",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/affiliate-guide/",
       "desc": "제휴 채널 준비 순서",
       "project": "temp01",
-      "status": "active"
+      "status": "active",
+      "src": "temp01/guides/affiliate-setup.html"
     },
     {
       "id": "xmas-dinner",

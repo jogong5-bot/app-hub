@@ -1,11 +1,4 @@
-# 목표: '내 일정' 아티팩트를 웹앱으로, 나머지도 웹앱이 나은지 답 / 상태: 남은 필수 1개(시작 전) — 12/10
-
-## 다음 할 일
-1. [Claude] 12/10 사용자 디스코드: "내 일정 아티팩트야? 웹앱으로 수정해줘. 걍다 웹앱으론 안데나 토큰 낭비인가"
-   - 확인된 사실: 내 일정 = 아티팩트 맞음(https://claude.ai/artifact/6s4xjKZxCZ29dn1X21hA58). 원본 `../buy-reminder/app/index.html`(39KB, scripts/app_template.html + build_app.py로 만듦, window.claude 쓰는 곳 1군데 = 비 예보 weather/now). 비는 scripts/app_rain.py가 하루 3번 확인해 바뀌면 Claude 채팅을 열어 넣음 → 웹앱이면 파일만 쓰면 돼 토큰 0.
-   - 토큰 답: 웹앱이 낭비 아님, 오히려 적게 듦(고칠 때마다 올리는 절차·비 갱신 채팅이 없어짐).
-   - 주의: 일정은 개인 정보라 공개 GitHub Pages 금지 → 집 PC 서버(Tailscale 100.72.175.24, 쓰는 포트 8790·8791·8795·8797·8800 피함)가 기본. `../buy-reminder`는 다른 채팅이 고치는 중일 수 있으니 git status 먼저.
-   - 나머지 아티팩트: 로컬 원본 HTML이 있는 것은 같은 서버 하나로 같이 보여 주는 안(팀 별지도 ../team-view/sky/out, 케이크·저녁·통장 ../buy-reminder/app/*.html 등). apps.json 주소 바꾸고 build.py → 커밋·push. collect.py가 옛 아티팩트 주소를 새것으로 다시 넣지 않게 state.json seen에 넣기.
+# 목표: 아티팩트를 웹앱으로 / 상태: ✅ 완료 — 12/10
 
 # 앱 모아보기 — 인수인계 (2026-12-10)
 
@@ -22,6 +15,13 @@
 - 제목만 공개(설명·경로는 안 넣음). 손으로 뺀 것은 다시 안 들어옴(`.collect/state.json`의 seen). 기록: `.collect/log.txt`
 - 저장 안 된 변경이 있으면 건너뜀 → apps.json 고치면 바로 커밋할 것. 실패하면 되돌리고 끝코드 1.
 - 못 찾는 것: 집 PC 웹앱, Cloudflare Pages, Claude Docs → 손으로. 켜기 `install.ps1` / 끄기 `Unregister-ScheduledTask AppHubCollect -Confirm:$false`
+
+## 집 PC 웹앱 서버 (12/10, 아티팩트 11개를 옮김)
+- `serve.py` = http://100.72.175.24:8801/<앱 id>/ (Tailscale 안에서만). apps.json에 `src`(프로젝트 폴더 기준 HTML)가 있는 앱을 보여 줌. 원본만 고치면 바로 반영, 올리기 없음.
+- 예약 작업 `AppHubServe`: 로그인할 때 켜고, 꺼지면 10분 안에 다시 켬. serve.py를 고치면 작업을 껐다 켜야 반영.
+- 새로 넣기: apps.json에 kind homepc + url `http://100.72.175.24:8801/<id>/` + src → build.py → 커밋·push.
+- 옛 아티팩트는 안 지움(더 안 고침). 되돌리기: apps.json을 커밋 1a1ea06 것으로.
+- 일정·통장은 개인 정보라 GitHub Pages로 옮기지 말 것. 남에게 보여 줄 페이지는 아티팩트나 공개 웹앱으로.
 
 ## 홈 화면 추가 동작
 - 허브 카드의 "홈화면에 추가" → `a/<id>/` 안내 화면. 열자마자 주소가 `?go=1`로 바뀌어서, 그 상태로 홈 화면에 추가하면 아이콘을 누를 때 바로 앱으로 감.
