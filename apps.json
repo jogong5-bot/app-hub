@@ -73,6 +73,17 @@
       "status": "active"
     },
     {
+      "id": "juhoon-hair",
+      "name": "주훈 머리 세팅",
+      "emoji": "💇",
+      "color": "#55657A",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/juhoon-hair/",
+      "desc": "세팅 순서와 제품",
+      "project": "자동",
+      "status": "active"
+    },
+    {
       "id": "flow",
       "name": "Flow",
       "emoji": "🌊",
