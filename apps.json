@@ -62,17 +62,6 @@
       "status": "active"
     },
     {
-      "id": "team",
-      "name": "팀 현황",
-      "emoji": "📊",
-      "color": "#5B4FCF",
-      "kind": "homepc",
-      "url": "http://100.72.175.24:8790",
-      "desc": "작업자·할 일 현황. 흐름 지도는 안의 /flow 탭에",
-      "project": "temp1",
-      "status": "active"
-    },
-    {
       "id": "haocafe",
       "name": "하오카페",
       "emoji": "☕",
@@ -101,7 +90,7 @@
       "color": "#4C6FFF",
       "kind": "homepc",
       "url": "http://100.72.175.24:8800",
-      "desc": "프로젝트별 할 일과 끝난 일 보기",
+      "desc": "네가 할 일과 클로드가 할 일을 프로젝트별로 보기",
       "project": "team-view",
       "status": "active"
     },
@@ -191,17 +180,6 @@
       "url": "http://100.72.175.24:8801/low-token/",
       "desc": "PC가 알아서 돌릴 작은 작업 후보 모음",
       "project": "low-token-jobs",
-      "status": "active"
-    },
-    {
-      "id": "star-map",
-      "name": "팀 별지도",
-      "emoji": "✨",
-      "color": "#3B3F8C",
-      "kind": "homepc",
-      "url": "http://100.72.175.24:8801/star-map/",
-      "desc": "팀 작업 과정을 별지도로 보는 맛보기",
-      "project": "team-view",
       "status": "active"
     },
     {
