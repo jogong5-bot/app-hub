@@ -79,7 +79,7 @@ def draw_glyph(canvas, emoji, name, size):
     d.text(center, name.strip()[0], font=font, fill=(255, 255, 255, 255), anchor="mm")
 
 
-def make_icon(color, emoji, name, rounded):
+def make_icon(color, emoji, name, rounded, art=None):
     big = 1024
     base = hex_rgb(color)
     top, bottom = mix(base, (255, 255, 255), 0.18), mix(base, (0, 0, 0), 0.12)
@@ -87,19 +87,24 @@ def make_icon(color, emoji, name, rounded):
     for y in range(big):
         grad.putpixel((0, y), mix(top, bottom, y / (big - 1)) + (255,))
     bg = grad.resize((big, big))
+    if art:                                # 직접 그린 아이콘(art/<id>.png)이 있으면 그걸로
+        bg = Image.open(art).convert("RGBA").resize((big, big), Image.LANCZOS)
     if rounded:
         mask = Image.new("L", (big, big), 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, big - 1, big - 1), radius=int(big * 0.22), fill=255)
         bg.putalpha(mask)
-    draw_glyph(bg, emoji, name, big)
+    if not art:
+        draw_glyph(bg, emoji, name, big)
     return bg
 
 
 def write_icons(slug, color, emoji, name):
     out = ROOT / "icons"
     out.mkdir(exist_ok=True)
-    square = make_icon(color, emoji, name, rounded=False)   # iPhone이 알아서 둥글게 깎음
-    rounded = make_icon(color, emoji, name, rounded=True)
+    art = ROOT / "art" / f"{slug}.png"
+    art = art if art.exists() else None
+    square = make_icon(color, emoji, name, rounded=False, art=art)   # iPhone이 알아서 둥글게 깎음
+    rounded = make_icon(color, emoji, name, rounded=True, art=art)
     square.convert("RGB").resize((180, 180), Image.LANCZOS).save(out / f"{slug}-180.png", optimize=True)
     for s in (192, 512):
         rounded.resize((s, s), Image.LANCZOS).save(out / f"{slug}-{s}.png", optimize=True)

@@ -96,12 +96,12 @@
     },
     {
       "id": "haocafe",
-      "name": "하오카페",
-      "emoji": "☕",
-      "color": "#9A6234",
+      "name": "취향 피드",
+      "emoji": "❤️",
+      "color": "#171411",
       "kind": "homepc",
       "url": "http://100.72.175.24:8791/",
-      "desc": "코디·장소 두 탭으로 보는 카페 트렌드",
+      "desc": "옷 사진·글·영상이 섞인 내 피드",
       "project": "ootd-cafe-watch",
       "status": "active"
     },

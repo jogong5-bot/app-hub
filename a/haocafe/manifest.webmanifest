@@ -1,11 +1,11 @@
 {
-  "name": "하오카페",
-  "short_name": "하오카페",
+  "name": "취향 피드",
+  "short_name": "취향 피드",
   "start_url": "./?go=1",
   "scope": "./",
   "display": "browser",
-  "background_color": "#9A6234",
-  "theme_color": "#9A6234",
+  "background_color": "#171411",
+  "theme_color": "#171411",
   "icons": [
     {
       "src": "../../icons/haocafe-192.png",
