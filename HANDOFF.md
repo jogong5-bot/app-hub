@@ -10,6 +10,12 @@
 2. `python -I build.py` → `icons/`, `a/<id>/` 새로 만듦 (주소·id 중복이면 멈추고 알려 줌)
 3. 커밋 후 `git push` → 1~2분 뒤 반영
 
+## 자동 모으기 (12/10 사용자 선택, 토큰 0)
+- 예약 작업 `AppHubCollect` 1시간마다(매시 23분) → `collect.py`: 채팅 기록의 아티팩트 올리기 결과 + 공개 저장소 Pages를 찾아 apps.json에 넣고 커밋·push. 제목이 '옛 …'으로 바뀌면 보관함으로.
+- 제목만 공개(설명·경로는 안 넣음). 손으로 뺀 것은 다시 안 들어옴(`.collect/state.json`의 seen). 기록: `.collect/log.txt`
+- 저장 안 된 변경이 있으면 건너뜀 → apps.json 고치면 바로 커밋할 것. 실패하면 되돌리고 끝코드 1.
+- 못 찾는 것: 집 PC 웹앱, Cloudflare Pages, Claude Docs → 손으로. 켜기 `install.ps1` / 끄기 `Unregister-ScheduledTask AppHubCollect -Confirm:$false`
+
 ## 홈 화면 추가 동작
 - 허브 카드의 "홈화면에 추가" → `a/<id>/` 안내 화면. 열자마자 주소가 `?go=1`로 바뀌어서, 그 상태로 홈 화면에 추가하면 아이콘을 누를 때 바로 앱으로 감.
 - 허브 자체도 하나의 홈 화면 아이콘으로 둘 수 있음 (standalone).
@@ -31,4 +37,3 @@
 - `low-token-jobs/jobs.json`의 상태 확인(http_check)이 apps.json의 web 항목을 읽게 할 수 있음
 - 보관함의 중복 아티팩트를 claude.ai에서 실제로 지우는 건 사용자 승인 필요 (지금은 목록에서만 보관)
 - 12/25가 지나면 이브 케이크·성탄 저녁 다시 고르기를 보관함으로 옮기기
-- 자동 모으기: Claude 없이 스크립트로(지난 채팅 기록에서 새 아티팩트 주소 찾기) 토큰 0 가능. 단 허브가 공개라 제목이 확인 없이 공개됨 → 사용자가 고르면 만듦
