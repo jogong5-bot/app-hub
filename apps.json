@@ -51,6 +51,17 @@
       "status": "active"
     },
     {
+      "id": "video-notes",
+      "name": "영상 모음",
+      "emoji": "🎬",
+      "color": "#2F6FDB",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/video-notes/",
+      "desc": "12/10에 만든 페이지",
+      "project": "자동",
+      "status": "active"
+    },
+    {
       "id": "team",
       "name": "팀 현황",
       "emoji": "📊",
