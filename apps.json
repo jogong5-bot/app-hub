@@ -7,6 +7,28 @@
   },
   "apps": [
     {
+      "id": "art-axh8srcq",
+      "name": "예일 핫팩 스티커",
+      "emoji": "📄",
+      "color": "#2F6FDB",
+      "kind": "artifact",
+      "url": "https://claude.ai/artifact/Axh8SRCQR7A2hUUGRggoks",
+      "desc": "12/10에 만든 페이지",
+      "project": "자동",
+      "status": "active"
+    },
+    {
+      "id": "web-yls-hotpack",
+      "name": "예일 핫팩 스티커",
+      "emoji": "🌐",
+      "color": "#55657A",
+      "kind": "web",
+      "url": "https://jogong5-bot.github.io/yls-hotpack/",
+      "desc": "12/10에 만든 웹앱",
+      "project": "자동",
+      "status": "active"
+    },
+    {
       "id": "tokyo",
       "name": "도쿄 여행 앱",
       "emoji": "🗼",
