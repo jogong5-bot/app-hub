@@ -15,7 +15,8 @@
       "url": "https://claude.ai/artifact/Axh8SRCQR7A2hUUGRggoks",
       "desc": "12/10에 만든 페이지",
       "project": "자동",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T20:23"
     },
     {
       "id": "web-yls-hotpack",
@@ -26,7 +27,8 @@
       "url": "https://jogong5-bot.github.io/yls-hotpack/",
       "desc": "12/10에 만든 웹앱",
       "project": "자동",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T20:23"
     },
     {
       "id": "tokyo",
@@ -37,7 +39,8 @@
       "url": "https://tokyo-c0b420.pages.dev",
       "desc": "도쿄 여행 일정·지도·준비물을 한 화면에",
       "project": "tokyo",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "dumbbell",
@@ -48,7 +51,8 @@
       "url": "https://jogong5-bot.github.io/Dumbell/",
       "desc": "오늘 할 덤벨 운동과 기록",
       "project": "fool",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "fool",
@@ -59,7 +63,8 @@
       "url": "https://jogong5-bot.github.io/Dumbell/food/",
       "desc": "식단 기록 (덤벨과 같은 저장소)",
       "project": "fool",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "toeic",
@@ -70,7 +75,8 @@
       "url": "https://jogong5-bot.github.io/toeic/",
       "desc": "매일 조금씩 푸는 토익 문제와 개념 노트",
       "project": "toeic",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T17:02"
     },
     {
       "id": "juhoon-hair",
@@ -81,7 +87,8 @@
       "url": "http://100.72.175.24:8801/juhoon-hair/",
       "desc": "세팅 순서와 제품",
       "project": "자동",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-11T04:59"
     },
     {
       "id": "flow",
@@ -92,7 +99,8 @@
       "url": "http://100.72.175.24:8801/flow/",
       "desc": "작업 중인 곡을 최신순으로 듣기",
       "project": "자동",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T22:19"
     },
     {
       "id": "yls-poster",
@@ -103,7 +111,8 @@
       "url": "http://100.72.175.24:8801/yls-poster/",
       "desc": "학원 포스터·카드뉴스 만들기",
       "project": "자동",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T20:51"
     },
     {
       "id": "video-notes",
@@ -114,7 +123,8 @@
       "url": "http://100.72.175.24:8801/video-notes/",
       "desc": "12/10에 만든 페이지",
       "project": "자동",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T17:42"
     },
     {
       "id": "haocafe",
@@ -125,7 +135,8 @@
       "url": "http://100.72.175.24:8791/",
       "desc": "옷 사진·글·영상이 섞인 내 피드",
       "project": "ootd-cafe-watch",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "musicbox",
@@ -136,7 +147,8 @@
       "url": "http://100.72.175.24:8795/",
       "desc": "새로 발견한 곡 듣기",
       "project": "music-player",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "projects",
@@ -147,7 +159,8 @@
       "url": "http://100.72.175.24:8800",
       "desc": "네가 할 일과 클로드가 할 일을 프로젝트별로 보기",
       "project": "team-view",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T17:02"
     },
     {
       "id": "my-schedule",
@@ -158,7 +171,8 @@
       "url": "http://100.72.175.24:8801/my-schedule/",
       "desc": "오늘·주·월·연으로 보는 일정",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T17:02"
     },
     {
       "id": "eve-cake",
@@ -169,7 +183,8 @@
       "url": "http://100.72.175.24:8801/eve-cake/",
       "desc": "12/24 크리스마스 케이크 후보 비교",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T15:38"
     },
     {
       "id": "xmas-dinner-v2",
@@ -180,7 +195,8 @@
       "url": "http://100.72.175.24:8801/xmas-dinner-v2/",
       "desc": "12/25 저녁 후보 세 곳 비교",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T14:24"
     },
     {
       "id": "bank-setup",
@@ -191,7 +207,8 @@
       "url": "http://100.72.175.24:8801/bank-setup/",
       "desc": "휴대폰으로 따라 하는 설정 안내",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-10T14:57"
     },
     {
       "id": "chiikawa-9090",
@@ -202,7 +219,8 @@
       "url": "http://100.72.175.24:8801/chiikawa-9090/",
       "desc": "9090 × 치이카와 2탄 후보 고르기",
       "project": "buy-reminder",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-07T22:48"
     },
     {
       "id": "home-reset",
@@ -213,7 +231,8 @@
       "url": "http://100.72.175.24:8801/home-reset/",
       "desc": "집 정리 계획과 체크리스트",
       "project": "home-cleaning",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-05T18:26"
     },
     {
       "id": "hwp-reels",
@@ -224,7 +243,8 @@
       "url": "http://100.72.175.24:8801/hwp-reels/",
       "desc": "교재 소개 릴스 영상 미리보기",
       "project": "temp02",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-06T14:30"
     },
     {
       "id": "low-token",
@@ -235,7 +255,8 @@
       "url": "http://100.72.175.24:8801/low-token/",
       "desc": "PC가 알아서 돌릴 작은 작업 후보 모음",
       "project": "low-token-jobs",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-05T18:58"
     },
     {
       "id": "reels-first3",
@@ -246,7 +267,8 @@
       "url": "http://100.72.175.24:8801/reels-first3/",
       "desc": "처음 만든 릴스 영상 모음",
       "project": "temp01",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-08T02:28"
     },
     {
       "id": "affiliate-guide",
@@ -257,7 +279,8 @@
       "url": "http://100.72.175.24:8801/affiliate-guide/",
       "desc": "제휴 채널 준비 순서",
       "project": "temp01",
-      "status": "active"
+      "status": "active",
+      "added": "2026-12-08T02:16"
     },
     {
       "id": "xmas-dinner",
@@ -269,7 +292,8 @@
       "desc": "12/25 저녁 식당 후보 비교",
       "project": "buy-reminder",
       "status": "archive",
-      "archive_reason": "'성탄 저녁 다시 고르기'로 새로 만들었어요"
+      "archive_reason": "'성탄 저녁 다시 고르기'로 새로 만들었어요",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "schedule",
@@ -281,7 +305,8 @@
       "desc": "12/25 일정과 예약 결과 정리",
       "project": "buy-reminder",
       "status": "archive",
-      "archive_reason": "'내 일정'으로 옮겼어요"
+      "archive_reason": "'내 일정'으로 옮겼어요",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "our-xmas",
@@ -293,7 +318,8 @@
       "desc": "둘이 보내는 크리스마스 계획",
       "project": "date-seongsin",
       "status": "archive",
-      "archive_reason": "'내 일정'으로 옮겼어요"
+      "archive_reason": "'내 일정'으로 옮겼어요",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "haocafe-snapshot",
@@ -305,7 +331,8 @@
       "desc": "12/06에 찍어 둔 하오카페 화면",
       "project": "ootd-cafe-watch",
       "status": "archive",
-      "archive_reason": "하오카페 웹앱과 내용이 겹쳐요"
+      "archive_reason": "하오카페 웹앱과 내용이 겹쳐요",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "musicbox-today",
@@ -317,7 +344,8 @@
       "desc": "12/06에 찍어 둔 오늘의 곡",
       "project": "music-player",
       "status": "archive",
-      "archive_reason": "뮤직박스 웹앱과 내용이 겹쳐요"
+      "archive_reason": "뮤직박스 웹앱과 내용이 겹쳐요",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "seongbuk-date",
@@ -329,7 +357,8 @@
       "desc": "12/06 데이트 코스",
       "project": "date-seongsin",
       "status": "archive",
-      "archive_reason": "지난 일정이에요 (12/06)"
+      "archive_reason": "지난 일정이에요 (12/06)",
+      "added": "2026-12-07T19:50"
     },
     {
       "id": "merge-review",
@@ -341,7 +370,8 @@
       "desc": "일정 합치기 전 확인 목록",
       "project": "buy-reminder",
       "status": "archive",
-      "archive_reason": "12/09에 합치기가 끝났어요"
+      "archive_reason": "12/09에 합치기가 끝났어요",
+      "added": "2026-12-10T17:02"
     }
   ]
 }

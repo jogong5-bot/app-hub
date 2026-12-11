@@ -92,7 +92,10 @@
       if (!r.ok) throw new Error("apps.json " + r.status);
       return r.json();
     })
-    .then(function (data) { apps = data.apps || []; render(); })
+    .then(function (data) { apps = data.apps || [];
+      // 최신 것이 위로 (같은 때 넣은 것은 apps.json 순서대로)
+      apps.sort(function (a, b) { return (b.added || "").localeCompare(a.added || ""); });
+      render(); })
     .catch(function (err) {
       $("empty").hidden = false;
       $("empty").textContent = "목록을 못 불러왔어요 (" + err.message + ")";

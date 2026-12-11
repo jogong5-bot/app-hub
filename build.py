@@ -6,6 +6,7 @@ import html
 import json
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -222,6 +223,10 @@ def main():
     data = load()
     apps = data["apps"]
     hub = data["hub"]
+    if any(not a.get("added") for a in apps):   # 새로 넣은 앱엔 넣은 때를 적음 → 목록에서 최신 것이 위로
+        for a in apps:
+            a.setdefault("added", f"{datetime.now():%Y-%m-%dT%H:%M}")
+        (ROOT / "apps.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     # 지난 빌드 결과는 지우고 새로 (apps.json에서 뺀 앱이 남지 않게)
     for d in ("a", "icons"):
         if (ROOT / d).exists():
