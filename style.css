@@ -170,6 +170,14 @@ body {
 .foot { margin: 32px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
 .foot code { background: var(--chip); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
 
+/* 남도 봄 / 나만 봄 구분 */
+.sec + .sec { margin-top: 30px; }
+.sec h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+.sec h2 span { color: var(--muted); font-weight: 500; }
+.sec > p { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+.sec.pub .card { border-left: 5px solid var(--accent); }
+.badge.pub { background: var(--accent-soft); color: var(--accent); }
+
 /* 카드가 좁은 폭(듀오 접음·펼침 세로 두 칸): '집 PC' 꼬리표와 같은 말인 힌트는 빼서 카드를 낮게 */
 @media (max-width: 440px), (min-width: 620px) and (max-width: 799px) {
   .card .hint { display: none; }

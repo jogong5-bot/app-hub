@@ -2,13 +2,16 @@
   "use strict";
 
   var KIND_LABEL = { web: "늘 열림", homepc: "집 PC", artifact: "아티팩트" };
+  // 남도 볼 수 있나: 인터넷 주소(web)면 누구나, 집 PC·아티팩트(기본 비공개)는 나만. 예외는 apps.json에 "public": true/false
+  var SEE = { pub: "🌐 남도 볼 수 있음", me: "🔒 나만 볼 수 있음" };
+  function see(a) { return (typeof a.public === "boolean" ? a.public : a.kind === "web") ? "pub" : "me"; }
   var KIND_HINT = {
     web: "",
     homepc: "PC·Tailscale 켜져 있을 때",
     artifact: "claude.ai 로그인 필요"
   };
 
-  var state = { kind: "all", q: "" };
+  var state = { see: "all", q: "" };
   var apps = [];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -26,7 +29,7 @@
   function card(a, archived) {
     var link = el("a", { href: a.url, target: "_blank", rel: "noopener", text: a.name });
     var meta = el("div", { "class": "meta" }, [
-      el("span", { "class": "badge", text: KIND_LABEL[a.kind] || a.kind }),
+      el("span", { "class": "badge " + see(a), text: SEE[see(a)] }),
       archived ? el("span", { "class": "reason", text: a.archive_reason || "" })
         : (KIND_HINT[a.kind] ? el("span", { "class": "hint", text: KIND_HINT[a.kind] }) : null)
     ]);
@@ -47,7 +50,7 @@
   }
 
   function matches(a) {
-    if (state.kind !== "all" && a.kind !== state.kind) return false;
+    if (state.see !== "all" && see(a) !== state.see) return false;
     if (!state.q) return true;
     var hay = (a.name + " " + a.desc + " " + a.project + " " + (KIND_LABEL[a.kind] || "")).toLowerCase();
     return hay.indexOf(state.q) !== -1;
@@ -61,15 +64,19 @@
     $("count").append(String(active.length), el("small", { text: "개" }));
 
     document.querySelectorAll(".chip").forEach(function (b) {
-      var k = b.dataset.kind;
-      var n = active.filter(function (a) { return k === "all" || a.kind === k; }).length;
+      var k = b.dataset.see;
+      var n = active.filter(function (a) { return k === "all" || see(a) === k; }).length;
       b.querySelector("span").textContent = n;
-      b.setAttribute("aria-pressed", String(k === state.kind));
+      b.setAttribute("aria-pressed", String(k === state.see));
     });
 
     var shown = active.filter(matches);
-    var list = $("list");
-    list.replaceChildren.apply(list, shown.map(function (a) { return card(a, false); }));
+    ["pub", "me"].forEach(function (k) {
+      var part = shown.filter(function (a) { return see(a) === k; }), list = $("list-" + k);
+      list.replaceChildren.apply(list, part.map(function (a) { return card(a, false); }));
+      $("n-" + k).textContent = part.length;
+      $("sec-" + k).hidden = part.length === 0;
+    });
     $("empty").hidden = shown.length > 0;
 
     var shownArc = archived.filter(matches);
@@ -80,7 +87,7 @@
   }
 
   document.querySelectorAll(".chip").forEach(function (b) {
-    b.addEventListener("click", function () { state.kind = b.dataset.kind; render(); });
+    b.addEventListener("click", function () { state.see = b.dataset.see; render(); });
   });
   $("q").addEventListener("input", function (e) {
     state.q = e.target.value.trim().toLowerCase();
