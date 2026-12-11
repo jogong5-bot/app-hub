@@ -91,6 +91,18 @@
       "added": "2026-12-10T17:02"
     },
     {
+      "id": "stroke-01",
+      "name": "붓질 하나",
+      "emoji": "🖌️",
+      "color": "#55657A",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/stroke-01/",
+      "desc": "사람처럼 한 단계씩 쌓는 디자인 1단계",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-12T00:23"
+    },
+    {
       "id": "makcha-poster",
       "name": "막차 포스터",
       "emoji": "🚇",
