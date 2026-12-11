@@ -91,6 +91,18 @@
       "added": "2026-12-10T17:02"
     },
     {
+      "id": "makcha-poster",
+      "name": "막차 포스터",
+      "emoji": "🚇",
+      "color": "#2E9E5B",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/makcha-poster/",
+      "desc": "움직이는 타이포 포스터",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-12T00:02"
+    },
+    {
       "id": "blog-online",
       "name": "블로그 글 미리보기",
       "emoji": "📝",
