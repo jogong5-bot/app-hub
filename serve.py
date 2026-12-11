@@ -9,6 +9,7 @@ import html
 import json
 import mimetypes
 import re
+import subprocess
 import sys
 from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -81,6 +82,36 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_HEAD(self):
         self.do_GET()
+
+    def do_POST(self):
+        """앱에서 입력 받기: pages.json 의 "api": 스크립트 경로 가 있는 앱만. POST /<id>/api/<이름> (본문 JSON)
+        → python -I -X utf8 <스크립트> <이름>, 본문은 stdin, 답은 그 스크립트의 stdout(JSON).
+        다른 웹페이지가 몰래 보내지 못하게: 주소가 이 서버이고 JSON 머리글일 때만(브라우저는 남의 페이지에서 JSON을 허락 없이 못 보냄)."""
+        path = unquote(urlsplit(self.path).path).lstrip("/")
+        m = re.fullmatch(r"([\w-]+)/api/([a-z_]{1,20})", path)
+        try:
+            a = apps().get(m[1]) if m else None
+            if not a or not a.get("api"):
+                self.close_connection = True
+                return self.send(404, "없는 앱이야".encode())
+            n = int(self.headers.get("Content-Length") or 0)
+            if not 0 <= n <= 65536:
+                self.close_connection = True
+                return self.send(413, "너무 커".encode())
+            body = self.rfile.read(n) if n else b"{}"
+            here = f"{HOST}:{self.server.server_port}"
+            if (self.headers.get("Host") != here or not (self.headers.get("Content-Type") or "").startswith("application/json")
+                    or self.headers.get("Origin") not in (None, f"http://{here}")):
+                return self.send(403, "거절".encode())
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(BASE / a["api"]), m[2]], input=body,
+                               capture_output=True, timeout=60, cwd=BASE / a["api"].split("/")[0],
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            out = r.stdout.strip() or json.dumps({"ok": False, "msg": "답 없음"}).encode()
+            self.send(200, out, "application/json; charset=utf-8")
+        except (BrokenPipeError, ConnectionError):
+            pass
+        except Exception as e:
+            self.send(500, json.dumps({"ok": False, "msg": f"오류: {type(e).__name__}"}).encode(), "application/json")
 
     def do_GET(self):
         path = unquote(urlsplit(self.path).path).lstrip("/")
