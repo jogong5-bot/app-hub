@@ -91,6 +91,18 @@
       "added": "2026-12-10T17:02"
     },
     {
+      "id": "blog-online",
+      "name": "블로그 글 미리보기",
+      "emoji": "📝",
+      "color": "#2A9D8F",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/blog-online/",
+      "desc": "12/11에 만든 페이지",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-11T19:59"
+    },
+    {
       "id": "juhoon-hair",
       "name": "주훈 머리 세팅",
       "emoji": "💇",
