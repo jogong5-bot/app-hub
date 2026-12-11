@@ -21,7 +21,7 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
 }
-main { max-width: 460px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px 32px; }
+main { max-width: 460px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left)); }
 [hidden] { display: none !important; }
 .go { text-align: center; color: var(--muted); padding-top: 30vh; }
 .go a { color: var(--app); }
@@ -61,3 +61,11 @@ h1 { margin: 16px 0 4px; font-size: 26px; letter-spacing: -0.02em; }
 .how li { margin-bottom: 8px; font-size: 14.5px; }
 .tip { color: var(--muted); font-size: 13.5px; }
 .back { display: inline-block; margin-top: 20px; color: var(--muted); font-size: 14px; text-decoration: none; }
+
+/* 넓은 화면(듀오 펼침 가로·PC): 왼쪽 앱, 오른쪽 추가하는 법 */
+@media (min-width: 800px) {
+  main.card { max-width: 980px; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 40px; align-content: center; justify-items: center; }
+  main.card > * { grid-column: 1; }
+  main.card > .open { justify-self: stretch; margin-bottom: 8px; }
+  main.card > .how { grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: stretch; }
+}

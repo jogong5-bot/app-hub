@@ -46,7 +46,7 @@ body {
 .wrap {
   max-width: 760px;
   margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 /* 머리 */
@@ -123,7 +123,7 @@ body {
 .card .desc { margin: 2px 0 6px; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
 .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .badge {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .01em;
   padding: 2px 8px;
@@ -169,3 +169,25 @@ body {
 
 .foot { margin: 32px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
 .foot code { background: var(--chip); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
+
+/* 카드가 좁은 폭(듀오 접음·펼침 세로 두 칸): '집 PC' 꼬리표와 같은 말인 힌트는 빼서 카드를 낮게 */
+@media (max-width: 440px), (min-width: 620px) and (max-width: 799px) {
+  .card .hint { display: none; }
+  .card { gap: 11px; padding: 11px; }
+  .add { padding: 9px 8px; font-size: 12px; }
+}
+
+/* 넓은 화면: 아이폰 듀오 펼침 가로(951×585)부터 — 제목 옆에 찾기, 목록은 폭만큼 여러 칸 */
+@media (min-width: 800px) {
+  .wrap { max-width: 1760px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: end; padding-left: max(28px, env(safe-area-inset-left)); padding-right: max(28px, env(safe-area-inset-right)); }
+  .wrap > * { grid-column: 1 / -1; min-width: 0; }
+  .top { grid-column: 1; margin: 0; }
+  .search { grid-column: 2; }
+  .chips { margin: 12px 0 14px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+}
+/* PC(1920×1080): 세 칸(글씨·모양은 그대로) */
+@media (min-width: 1400px) {
+  .wrap { padding-left: 56px; padding-right: 56px; column-gap: 48px; }
+  .grid { gap: 14px; grid-template-columns: repeat(3, 1fr); }
+}

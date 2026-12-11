@@ -1,6 +1,18 @@
-# 목표: 아티팩트를 웹앱으로 / 상태: ✅ 완료 — 12/10
+# 목표: 지금 있는 웹앱을 네 화면에 맞추기 / 상태: 진행 중 — 남은 필수 3 (12/11)
 
-# 앱 모아보기 — 인수인계 (2026-12-10)
+## 하는 일 (12/11 휴대폰 요청, 이 조건 그대로)
+네 화면 = PC 1920×1080 · 아이폰 듀오 접음 382×580 · 펼침 세로 669×867 · 펼침 가로 951×585. **디자인(색·글꼴·글씨 크기·모양·문구)은 그대로, 칸 배치와 폭만.** 다크 토스 테마는 취소(하지 말 것).
+천천히·토큰 아껴서: 작업자·팀 검수·새 설계 없이 이 채팅이 하나씩. `node ~/.claude/skills/team/scripts/screen_check.js <주소|파일>`로 전부 재서 ✔는 안 건드리고 ✘만 그 앱 파일 끝에 짧은 @media CSS. 사진은 고친 앱만 한 장. 앱 하나 끝날 때마다 커밋(GitHub Pages 앱은 push까지). 다 끝나면 바뀐 앱 이름만 짧게 보고(휴대폰, 반말).
+빼는 것: 보관함 아티팩트, 포스터·스티커·로고(yls-poster·yls-logo·hotpack-sticker·yls-hotpack), 취향 앱 tongue(8791, 다른 채팅), 프로젝트 화면(8800, 이미 통과).
+
+## 다음 할 일 [Claude]
+1. 하다 만 것 확인(파일이 바로 보이는 중이라 제일 먼저): 디오브 케이크 `buy-reminder/dates/cake_dof/index.html`(커밋 안 됨), 도쿄 항공권 `buy-reminder/trips/tokyo/private/flight/index.html`(git 밖이라 되돌리기 없음). 둘 다 screen_check ✔ 나옴 → 사진만 한 장씩 보고 케이크 커밋.
+2. 덤벨 `fool/index.html`(커밋 안 됨): 1500×900 이상에서 1.3배로 키우는 CSS + `fitWheel` JS 한 줄이 들어 있음 → 글씨 키우는 건 빼고 폭·칸만 다시. 배포는 main에 push(방법 `fool/CLAUDE.md`).
+3. 나머지 재기: 8801/ 의 my-schedule·eve-cake·xmas-dinner-v2·bank-setup·chiikawa-9090·home-reset·hwp-reels·low-token·reels-first3·affiliate-guide·video-notes·juhoon-hair·flow, 8795 뮤직박스, 도쿄 tokyo-c0b420.pages.dev, toeic, Fool(Dumbell/food). 처음 쟀을 때 넘치는 앱은 하나도 없고, PC에서 폭 45% 미만(가운데 기둥)이라 걸릴 만한 것: toeic·juhoon-hair·flow·video-notes·musicbox·eve-cake·xmas-dinner-v2·bank-setup·affiliate-guide.
+   - 만들어지는 파일은 틀을 고침: 일정 = `buy-reminder/scripts/app_template.html`→`build_app.py`, 영상 모음 = `tiktok-check/note.py`, 도쿄 = `buy-reminder/trips/tokyo/app/template.html`(방법 그 폴더 HANDOFF).
+- 끝남: 모아보기 허브·홈 화면 추가 안내(style.css·launcher.css).
+
+# 앱 모아보기 — 설명
 
 - 주소: https://jogong5-bot.github.io/app-hub/ (GitHub Pages, 공개 저장소 jogong5-bot/app-hub, master)
 - 지금 앱 19개 + 보관함 7개
