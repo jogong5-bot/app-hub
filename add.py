@@ -55,8 +55,7 @@ def main():
         try:
             r = subprocess.run(["node", str(check), str(f)], capture_output=True, timeout=120,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            print(r.stdout.decode("utf-8", "replace").strip() + ("
-→ 위 화면을 고치세요(팀 설명서 '화면 네 가지')" if r.returncode == 1 else ""))
+            print(r.stdout.decode("utf-8", "replace").strip() + ("\n→ 위 화면을 고치세요(팀 설명서 '화면 네 가지')" if r.returncode == 1 else ""))
         except (OSError, subprocess.TimeoutExpired):
             print("(화면 점검 못 함 — screen_check.js 를 직접)")
     if not o.hidden:      # 모아보기 목록에 넣기. 안 되면 1시간마다 도는 자동 모으기가 다시 함
