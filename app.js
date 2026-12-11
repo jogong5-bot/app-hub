@@ -26,6 +26,18 @@
     return n;
   }
 
+  // 공유: 폰은 공유 창, 안 되는 브라우저는 주소 복사
+  function shareBtn(a) {
+    var b = el("button", { "class": "add", type: "button", text: "공유", "aria-label": a.name + " 공유" });
+    function say(t) { b.textContent = t; setTimeout(function () { b.textContent = "공유"; }, 1800); }
+    b.addEventListener("click", function () {
+      if (navigator.share) { navigator.share({ title: a.name, url: a.url }).catch(function () {}); return; }
+      if (!navigator.clipboard) { prompt("이 주소를 복사하세요", a.url); return; }
+      navigator.clipboard.writeText(a.url).then(function () { say("복사됨"); }, function () { prompt("이 주소를 복사하세요", a.url); });
+    });
+    return b;
+  }
+
   function card(a, archived) {
     var link = el("a", { href: a.url, target: "_blank", rel: "noopener", text: a.name });
     var meta = el("div", { "class": "meta" }, [
@@ -46,7 +58,8 @@
       text: "홈화면에 추가",
       "aria-label": a.name + " 홈화면에 추가"
     });
-    return el("li", { "class": "card" }, [icon, body, add]);
+    var acts = archived ? null : el("div", { "class": "acts" }, [see(a) === "pub" ? shareBtn(a) : null, add]);
+    return el("li", { "class": "card" }, [icon, body, acts]);
   }
 
   function matches(a) {
