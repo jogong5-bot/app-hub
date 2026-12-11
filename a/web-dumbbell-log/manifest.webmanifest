@@ -1,0 +1,21 @@
+{
+  "name": "Dumb · 덤벨 기록",
+  "short_name": "Dumb · 덤벨 기록",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#D1406F",
+  "theme_color": "#D1406F",
+  "icons": [
+    {
+      "src": "../../icons/web-dumbbell-log-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/web-dumbbell-log-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

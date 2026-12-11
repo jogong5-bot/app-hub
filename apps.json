@@ -19,6 +19,18 @@
       "added": "2026-12-10T20:23"
     },
     {
+      "id": "web-dumbbell-log",
+      "name": "Dumb · 덤벨 기록",
+      "emoji": "🌐",
+      "color": "#D1406F",
+      "kind": "web",
+      "url": "https://jogong5-bot.github.io/dumbbell-log/",
+      "desc": "12/11에 만든 웹앱",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-11T19:23"
+    },
+    {
       "id": "web-yls-hotpack",
       "name": "예일 핫팩 스티커",
       "emoji": "🌐",
