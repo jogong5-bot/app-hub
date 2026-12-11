@@ -9,6 +9,7 @@ import html
 import json
 import mimetypes
 import re
+import subprocess
 import sys
 from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -81,6 +82,28 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_HEAD(self):
         self.do_GET()
+
+    def do_POST(self):
+        """앱에서 입력 받기: pages.json 의 "api": 스크립트 경로 가 있는 앱만. POST /<id>/api/<이름> (본문 JSON)
+        → python -I -X utf8 <스크립트> <이름>, 본문은 stdin, 답은 그 스크립트의 stdout(JSON)."""
+        path = unquote(urlsplit(self.path).path).lstrip("/")
+        m = re.fullmatch(r"([\w-]+)/api/([a-z_]{1,20})", path)
+        try:
+            a = apps().get(m[1]) if m else None
+            if not a or not a.get("api"):
+                return self.send(404, "없는 앱이야".encode())
+            n = int(self.headers.get("Content-Length") or 0)
+            if n > 65536:
+                return self.send(413, "너무 커".encode())
+            body = self.rfile.read(n) if n else b"{}"
+            r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(BASE / a["api"]), m[2]], input=body,
+                               capture_output=True, timeout=60, cwd=BASE / a["api"].split("/")[0])
+            out = r.stdout.strip() or json.dumps({"ok": False, "msg": "답 없음"}).encode()
+            self.send(200, out, "application/json; charset=utf-8")
+        except (BrokenPipeError, ConnectionError):
+            pass
+        except Exception as e:
+            self.send(500, json.dumps({"ok": False, "msg": f"오류: {type(e).__name__}"}).encode(), "application/json")
 
     def do_GET(self):
         path = unquote(urlsplit(self.path).path).lstrip("/")
