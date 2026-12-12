@@ -206,7 +206,7 @@ def write_hub_manifest(hub):
         "start_url": "./",
         "scope": "./",
         "display": "standalone",
-        "background_color": "#F5F3EE",
+        "background_color": "#F2F4F6",
         "theme_color": hub["color"],
         "icons": [
             {"src": "icons/hub-192.png", "sizes": "192x192", "type": "image/png"},
