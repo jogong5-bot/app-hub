@@ -41,6 +41,13 @@ def mine():
             g = a["src"].split("/")[0]
             groups.setdefault(GROUP.get(g, g), []).append((f.stat().st_mtime, a))
     rows = []
+    try:  # 밖 주소 중 나만 볼 링크(비밀 링크 등). .collect/ 는 git 밖(12/12)
+        for g, items in json.loads((ROOT / ".collect" / "links.json").read_text(encoding="utf-8")).items():
+            rows.append(f"<h2>{html.escape(g)}</h2><ul>" + "".join(
+                f'<li><a href="{html.escape(a["url"])}"><span>{html.escape(a.get("emoji") or "🔗")} {html.escape(a["name"])}</span>'
+                f'<small>{html.escape(a.get("desc") or "")}</small></a></li>' for a in items) + "</ul>")
+    except (OSError, ValueError):
+        pass
     for g, items in sorted(groups.items(), key=lambda kv: -max(m for m, _ in kv[1])):
         rows.append(f"<h2>{html.escape(g)}</h2><ul>")
         for m, a in sorted(items, key=lambda x: -x[0]):
@@ -59,7 +66,7 @@ h1{{font-size:20px;margin:4px 0 4px;grid-column:1/-1}}h1+p{{grid-column:1/-1;mar
 section{{min-width:0}}h2{{font-size:14px;color:var(--sub);margin:14px 0 6px}}ul{{list-style:none;margin:0;padding:0;display:grid;gap:6px}}
 li a{{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}}
 li a:active{{transform:scale(.98)}}small{{color:var(--sub);font-size:13px}}</style></head>
-<body><main><h1>🔒 나만 보기</h1><p>모아보기에 제목을 못 올리는 숨김 페이지. 집 PC가 켜져 있을 때만 열림.</p>
+<body><main><h1>🔒 나만 보기</h1><p>모아보기에 못 올리는 숨김 페이지·비밀 링크. 집 PC가 켜져 있을 때만 열림.</p>
 {"".join(rows).replace("<h2>", "<section><h2>").replace("</ul>", "</ul></section>") or "<p>숨김 페이지 없음</p>"}</main></body></html>"""
 
 

@@ -1,6 +1,6 @@
 {
-  "name": "토익 하루 공부",
-  "short_name": "토익 하루 공부",
+  "name": "토익 실력 확인",
+  "short_name": "토익 실력 확인",
   "start_url": "./?go=1",
   "scope": "./",
   "display": "browser",

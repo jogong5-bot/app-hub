@@ -81,12 +81,12 @@
     },
     {
       "id": "toeic",
-      "name": "토익 하루 공부",
+      "name": "토익 실력 확인",
       "emoji": "📘",
       "color": "#1D70A2",
       "kind": "web",
-      "url": "https://jogong5-bot.github.io/toeic/",
-      "desc": "매일 조금씩 푸는 토익 문제와 개념 노트",
+      "url": "https://toeic-05b6d2.pages.dev",
+      "desc": "시험 다 풀면 매일 공부로 바뀜(비번)",
       "project": "toeic",
       "status": "active",
       "added": "2026-12-10T17:02"
