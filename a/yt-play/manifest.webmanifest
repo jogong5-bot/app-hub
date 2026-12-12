@@ -1,0 +1,21 @@
+{
+  "name": "좋은 노래 랜덤",
+  "short_name": "좋은 노래 랜덤",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#C4302B",
+  "theme_color": "#C4302B",
+  "icons": [
+    {
+      "src": "../../icons/yt-play-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/yt-play-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

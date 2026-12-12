@@ -7,6 +7,30 @@
   },
   "apps": [
     {
+      "id": "gym-random",
+      "name": "운동 노래 랜덤",
+      "emoji": "🏋️",
+      "color": "#1F2A44",
+      "kind": "homepc",
+      "url": "https://home.tail3784cb.ts.net/gym",
+      "desc": "장르 골라 운동 노래 50곡 랜덤 재생",
+      "project": "ootd-cafe-watch",
+      "status": "active",
+      "added": "2026-12-12T19:10"
+    },
+    {
+      "id": "yt-play",
+      "name": "좋은 노래 랜덤",
+      "emoji": "▶️",
+      "color": "#C4302B",
+      "kind": "homepc",
+      "url": "https://home.tail3784cb.ts.net/play",
+      "desc": "좋은 노래 152곡 중 50곡 섞어 유튜브로",
+      "project": "ootd-cafe-watch",
+      "status": "active",
+      "added": "2026-12-12T18:40"
+    },
+    {
       "id": "art-axh8srcq",
       "name": "예일 핫팩 스티커",
       "emoji": "📄",

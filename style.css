@@ -76,24 +76,6 @@ body {
   outline: none;
 }
 .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.chips { display: flex; gap: 8px; margin: 12px 0 18px; overflow-x: auto; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-.chip {
-  flex: none;
-  height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.chip span { color: var(--muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
-.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.chip[aria-pressed="true"] span { color: inherit; opacity: .75; }
 
 /* 카드 */
 .grid { display: grid; grid-template-columns: 1fr; gap: 10px; list-style: none; margin: 0; padding: 0; }
@@ -172,13 +154,16 @@ body {
 .foot { margin: 32px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
 .foot code { background: var(--chip); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
 
-/* 남도 봄 / 나만 봄 구분 */
-.sec + .sec { margin-top: 30px; }
-.sec h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
-.sec h2 span { color: var(--muted); font-weight: 500; }
-.sec > p { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
-.sec.pub .card { border-left: 5px solid var(--accent); }
+/* 공개 / 나만 보기 구분: 최신순 한 줄 목록에서 카드 왼쪽 띠 + 꼬리표 색으로 한눈에 */
+.legend { margin: 12px 0 2px; font-size: 13px; color: var(--muted); line-height: 2; }
+.legend .badge { margin-right: 4px; }
+.legend .item { display: inline-block; white-space: nowrap; margin-right: 14px; }
+.legend b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.order { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.card.pub { border-left: 5px solid var(--accent); }
+.card.me { border-left: 5px solid var(--muted); }
 .badge.pub { background: var(--accent-soft); color: var(--accent); }
+.badge.me { background: var(--ink); color: var(--bg); }
 
 /* 카드가 좁은 폭(듀오 접음·펼침 세로 두 칸): '집 PC' 꼬리표와 같은 말인 힌트는 빼서 카드를 낮게 */
 @media (max-width: 440px), (min-width: 620px) and (max-width: 799px) {
@@ -193,8 +178,7 @@ body {
   .wrap > * { grid-column: 1 / -1; min-width: 0; }
   .top { grid-column: 1; margin: 0; }
   .search { grid-column: 2; }
-  .chips { margin: 12px 0 14px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
 }
 /* PC(1920×1080): 세 칸(글씨·모양은 그대로) */
 @media (min-width: 1400px) {

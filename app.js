@@ -3,15 +3,15 @@
 
   var KIND_LABEL = { web: "늘 열림", homepc: "집 PC", artifact: "아티팩트" };
   // 남도 볼 수 있나: 인터넷 주소(web)면 누구나, 집 PC·아티팩트(기본 비공개)는 나만. 예외는 apps.json에 "public": true/false
-  var SEE = { pub: "🌐 남도 볼 수 있음", me: "🔒 나만 볼 수 있음" };
+  var SEE = { pub: "🌐 공개", me: "🔒 나만 보기" };
   function see(a) { return (typeof a.public === "boolean" ? a.public : a.kind === "web") ? "pub" : "me"; }
   var KIND_HINT = {
-    web: "",
-    homepc: "PC·Tailscale 켜져 있을 때",
+    web: "주소 알면 누구나",
+    homepc: "내 기기에서만 (PC 켜져 있을 때)",
     artifact: "claude.ai 로그인 필요"
   };
 
-  var state = { see: "all", q: "" };
+  var state = { q: "" };
   var apps = [];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -59,13 +59,12 @@
       "aria-label": a.name + " 홈화면에 추가"
     });
     var acts = archived ? null : el("div", { "class": "acts" }, [see(a) === "pub" ? shareBtn(a) : null, add]);
-    return el("li", { "class": "card" }, [icon, body, acts]);
+    return el("li", { "class": "card " + see(a) }, [icon, body, acts]);
   }
 
   function matches(a) {
-    if (state.see !== "all" && see(a) !== state.see) return false;
     if (!state.q) return true;
-    var hay = (a.name + " " + a.desc + " " + a.project + " " + (KIND_LABEL[a.kind] || "")).toLowerCase();
+    var hay = (a.name + " " + a.desc + " " + a.project + " " + (KIND_LABEL[a.kind] || "") + " " + SEE[see(a)]).toLowerCase();
     return hay.indexOf(state.q) !== -1;
   }
 
@@ -76,20 +75,13 @@
     $("count").innerHTML = "";
     $("count").append(String(active.length), el("small", { text: "개" }));
 
-    document.querySelectorAll(".chip").forEach(function (b) {
-      var k = b.dataset.see;
-      var n = active.filter(function (a) { return k === "all" || see(a) === k; }).length;
-      b.querySelector("span").textContent = n;
-      b.setAttribute("aria-pressed", String(k === state.see));
+    ["pub", "me"].forEach(function (k) {
+      $("n-" + k).textContent = active.filter(function (a) { return see(a) === k; }).length + "개";
     });
 
-    var shown = active.filter(matches);
-    ["pub", "me"].forEach(function (k) {
-      var part = shown.filter(function (a) { return see(a) === k; }), list = $("list-" + k);
-      list.replaceChildren.apply(list, part.map(function (a) { return card(a, false); }));
-      $("n-" + k).textContent = part.length;
-      $("sec-" + k).hidden = part.length === 0;
-    });
+    // 공개·나만 나누지 않고 최신순 한 줄 (카드마다 꼬리표로 구분)
+    var shown = active.filter(matches), list = $("list");
+    list.replaceChildren.apply(list, shown.map(function (a) { return card(a, false); }));
     $("empty").hidden = shown.length > 0;
 
     var shownArc = archived.filter(matches);
@@ -99,9 +91,6 @@
     $("archive").hidden = shownArc.length === 0;
   }
 
-  document.querySelectorAll(".chip").forEach(function (b) {
-    b.addEventListener("click", function () { state.see = b.dataset.see; render(); });
-  });
   $("q").addEventListener("input", function (e) {
     state.q = e.target.value.trim().toLowerCase();
     render();

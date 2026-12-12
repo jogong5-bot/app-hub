@@ -21,7 +21,8 @@
 - 저장 안 된 변경이 있으면 건너뜀 → apps.json 고치면 바로 커밋할 것. 실패하면 되돌리고 끝코드 1.
 - 못 찾는 것: 집 PC 웹앱, Cloudflare Pages, Claude Docs → 손으로. 켜기 `install.ps1` / 끄기 `Unregister-ScheduledTask AppHubCollect -Confirm:$false`
 
-## 정렬 (12/11 사용자)
+## 정렬 (12/11 사용자, 12/12 한 줄로)
+- 12/12 사용자: 전체/남도/나만 칩·두 칸 나누기 없앰 → 최신순 한 줄 목록. 카드 왼쪽 띠(주황=🌐 공개, 회색=🔒 나만 보기)+꼬리표로 구분, 위에 범례·개수
 - 목록은 최신 것이 위로: apps.json `added`(넣은 때, build.py가 빈 것만 채움) 큰 순서. 화면 app.js가 정렬하므로 apps.json 순서는 상관없음.
 
 ## 집 PC 웹앱 서버 (12/10, 아티팩트 11개를 옮김)

@@ -1,0 +1,21 @@
+{
+  "name": "운동 노래 랜덤",
+  "short_name": "운동 노래 랜덤",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#1F2A44",
+  "theme_color": "#1F2A44",
+  "icons": [
+    {
+      "src": "../../icons/gym-random-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/gym-random-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

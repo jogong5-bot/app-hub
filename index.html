@@ -28,22 +28,10 @@
 
   <input class="search" id="q" type="search" placeholder="이름이나 설명으로 찾기" autocomplete="off" aria-label="앱 찾기">
 
-  <div class="chips" role="group" aria-label="누가 볼 수 있는지로 보기">
-    <button class="chip" data-see="all" aria-pressed="true">전체<span></span></button>
-    <button class="chip" data-see="pub" aria-pressed="false">🌐 남도<span></span></button>
-    <button class="chip" data-see="me" aria-pressed="false">🔒 나만<span></span></button>
-  </div>
-
-  <section class="sec pub" id="sec-pub" hidden>
-    <h2>🌐 남도 볼 수 있음 <span id="n-pub"></span></h2>
-    <p>주소를 아는 사람은 누구나 열려요</p>
-    <ul class="grid" id="list-pub"></ul>
-  </section>
-  <section class="sec me" id="sec-me" hidden>
-    <h2>🔒 나만 볼 수 있음 <span id="n-me"></span></h2>
-    <p>주소를 보내도 남은 못 열어요</p>
-    <ul class="grid" id="list-me"></ul>
-  </section>
+  <p class="legend"><span class="item"><span class="badge pub">🌐 공개</span> 주소 알면 누구나 열림 <b id="n-pub"></b></span>
+    <span class="item"><span class="badge me">🔒 나만 보기</span> 내 기기에서만 열림 <b id="n-me"></b></span></p>
+  <p class="order">최신순 · 새로 만든 것이 맨 위</p>
+  <ul class="grid" id="list"></ul>
   <p class="empty" id="empty" hidden>맞는 앱이 없어요</p>
 
   <details class="archive" id="archive">
