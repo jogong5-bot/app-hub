@@ -15,6 +15,11 @@
   var apps = [];
 
   var $ = function (id) { return document.getElementById(id); };
+  // 폰에 옛 index.html이 남아 있으면(캐시) 목록 칸이 없음 → 새 주소로 한 번 다시 열어 새 화면을 받음
+  if (!$("list")) {
+    if (!/[?&]v=/.test(location.search)) location.replace(location.pathname + "?v=" + Date.now());
+    return;
+  }
 
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
