@@ -15,8 +15,9 @@
       "url": "https://claude.ai/artifact/Axh8SRCQR7A2hUUGRggoks",
       "desc": "12/10에 만든 페이지",
       "project": "자동",
-      "status": "active",
-      "added": "2026-12-10T20:23"
+      "status": "archive",
+      "added": "2026-12-10T20:23",
+      "archive_reason": "같은 스티커 웹앱(🌐)과 중복"
     },
     {
       "id": "web-dumbbell-log",
@@ -221,6 +222,18 @@
       "project": "team-view",
       "status": "active",
       "added": "2026-12-10T17:02"
+    },
+    {
+      "id": "team-live",
+      "name": "팀 현황",
+      "emoji": "📡",
+      "color": "#2A9D8F",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8790/",
+      "desc": "지금 돌고 있는 작업·탭 보기",
+      "project": "team-view",
+      "status": "active",
+      "added": "2026-12-12T15:00"
     },
     {
       "id": "my-schedule",
