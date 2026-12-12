@@ -11,6 +11,7 @@ import mimetypes
 import re
 import subprocess
 import sys
+from datetime import datetime
 from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,6 +27,41 @@ MEDIA = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".mp4", ".webm", ".mp
 def apps():
     data = json.loads((ROOT / ".collect" / "pages.json").read_text(encoding="utf-8"))
     return {k: {"id": k, **v} for k, v in data.items()}
+
+GROUP = {"aca2000-auto": "학원", "buy-reminder": "일정·데이트", "toeic": "토익", "ootd-cafe-watch": "tongue",
+         "teamview-design": "팀뷰", "appstore-app": "Dumb 앱"}
+
+
+def mine():
+    """숨김(--hidden) 페이지 목록. 공개 모아보기엔 제목을 못 넣으니 Tailscale 안 이 서버에서만 보여 줌(12/12)."""
+    groups = {}
+    for a in apps().values():
+        f = BASE / a["src"]
+        if a.get("hidden") and f.is_file():
+            g = a["src"].split("/")[0]
+            groups.setdefault(GROUP.get(g, g), []).append((f.stat().st_mtime, a))
+    rows = []
+    for g, items in sorted(groups.items(), key=lambda kv: -max(m for m, _ in kv[1])):
+        rows.append(f"<h2>{html.escape(g)}</h2><ul>")
+        for m, a in sorted(items, key=lambda x: -x[0]):
+            t = datetime.fromtimestamp(m); d = f"{t.month}/{t.day}"
+            rows.append(f'<li><a href="/{html.escape(a["id"])}/"><span>{html.escape(a.get("emoji") or "📄")} {html.escape(a["name"])}</span>'
+                        f'<small>{html.escape(a.get("desc") or "")} {d}</small></a></li>')
+        rows.append("</ul>")
+    return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>나만 보기</title>
+<style>:root{{--bg:#f4f5f3;--card:#fff;--ink:#1c211e;--sub:#656d68;--line:#dfe3df}}
+@media(prefers-color-scheme:dark){{:root{{--bg:#121513;--card:#1b1f1d;--ink:#e9ede9;--sub:#9aa39d;--line:#2d3330}}}}
+html{{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}}a{{touch-action:manipulation}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:16px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}}
+main{{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 20px}}
+h1{{font-size:20px;margin:4px 0 4px;grid-column:1/-1}}h1+p{{grid-column:1/-1;margin:0 0 8px;color:var(--sub);font-size:14px}}
+section{{min-width:0}}h2{{font-size:14px;color:var(--sub);margin:14px 0 6px}}ul{{list-style:none;margin:0;padding:0;display:grid;gap:6px}}
+li a{{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}}
+li a:active{{transform:scale(.98)}}small{{color:var(--sub);font-size:13px}}</style></head>
+<body><main><h1>🔒 나만 보기</h1><p>모아보기에 제목을 못 올리는 숨김 페이지. 집 PC가 켜져 있을 때만 열림.</p>
+{"".join(rows).replace("<h2>", "<section><h2>").replace("</ul>", "</ul></section>") or "<p>숨김 페이지 없음</p>"}</main></body></html>"""
+
 
 
 def page(a, src):
@@ -119,6 +155,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(302, Location=HUB)
         id_, slash, rest = path.partition("/")
         try:
+            if path == "mine/":
+                return self.send(200, mine().encode(), "text/html; charset=utf-8")
             a = apps().get(id_)
             if not a:
                 return self.send(404, "없는 앱이야".encode())

@@ -236,6 +236,18 @@
       "added": "2026-12-12T15:00"
     },
     {
+      "id": "mine",
+      "name": "나만 보기",
+      "emoji": "🔒",
+      "color": "#55657A",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/mine/",
+      "desc": "목록에 안 올린 숨김 페이지 모음",
+      "project": "app-hub",
+      "status": "active",
+      "added": "2026-12-12T15:30"
+    },
+    {
       "id": "my-schedule",
       "name": "내 일정",
       "emoji": "📅",
