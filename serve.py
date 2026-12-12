@@ -138,7 +138,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.close_connection = True
                 return self.send(404, "없는 앱이야".encode())
             n = int(self.headers.get("Content-Length") or 0)
-            if not 0 <= n <= 65536:
+            lim = min(int(a.get("api_max") or 65536), 8 << 20)   # 사진 올리는 앱만 pages.json "api_max"로 늘림(최대 8MB)
+            if not 0 <= n <= lim:
                 self.close_connection = True
                 return self.send(413, "너무 커".encode())
             body = self.rfile.read(n) if n else b"{}"
