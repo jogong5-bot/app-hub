@@ -91,6 +91,18 @@
       "added": "2026-12-10T17:02"
     },
     {
+      "id": "qboard",
+      "name": "질문 모음판",
+      "emoji": "📮",
+      "color": "#D1406F",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/qboard/",
+      "desc": "안 답한 질문·할 일·보류함 한곳에서 답하기",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-12T17:37"
+    },
+    {
       "id": "stroke-01",
       "name": "붓질 하나",
       "emoji": "🖌️",
