@@ -92,6 +92,18 @@
       "added": "2026-12-10T17:02"
     },
     {
+      "id": "clean-draw",
+      "name": "청소 뽑기",
+      "emoji": "🧹",
+      "color": "#2E9E5B",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/clean-draw/",
+      "desc": "기분 고르면 청소 한 장, 타이머, 도장",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-12T18:21"
+    },
+    {
       "id": "qboard",
       "name": "질문 모음판",
       "emoji": "📮",
