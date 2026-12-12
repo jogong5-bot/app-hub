@@ -7,6 +7,18 @@
   },
   "apps": [
     {
+      "id": "wardrobe",
+      "name": "내 옷장",
+      "emoji": "👕",
+      "color": "#2F6FDB",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/wardrobe/",
+      "desc": "옷 목록·겨울 조합·사면 좋을 것",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-12T19:21"
+    },
+    {
       "id": "gym-random",
       "name": "운동 노래 랜덤",
       "emoji": "🏋️",
