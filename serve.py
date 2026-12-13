@@ -4,6 +4,7 @@
 원본 파일을 열 때마다 새로 읽으므로, 파일만 고치면 바로 반영(올리기 없음).
   pages.json: "src": 프로젝트 폴더 기준 HTML 경로, "files": {"이름": "경로"} = 그 앱 주소 밑에 같이 열 파일
   src 파일과 같은 폴더의 그림·영상도 열림. 그 밖의 파일은 안 열림.
+  "proxy": "http://127.0.0.1:<포트>" = 제 파이썬 서버가 있는 앱. GET /<id>/api/... 를 그 서버로 넘김(페이지는 api 를 상대 주소로 부를 것)
 """
 import html
 import json
@@ -15,7 +16,9 @@ from datetime import datetime
 from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, unquote, urlsplit
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT.parent                    # orca/projects
@@ -129,6 +132,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
 
+    def proxy(self, base, rest):
+        """GET /<id>/api/... → 그 앱의 127.0.0.1 서버(같은 PC 안에서만). 요약·풀이 만들기는 몇 분 걸릴 수 있어 넉넉히 기다림."""
+        if not re.fullmatch(r"http://127\.0\.0\.1:\d{2,5}", base):
+            return self.send(403, "거절".encode())
+        q = urlsplit(self.path).query
+        try:
+            with urlopen(f"{base}/{quote(rest)}" + (f"?{q}" if q else ""), timeout=900) as r:
+                body, code, ctype = r.read(), r.status, r.headers.get("Content-Type", "application/json")
+        except HTTPError as e:
+            body, code, ctype = e.read(), e.code, e.headers.get("Content-Type", "application/json")
+        except (URLError, OSError):
+            body, code, ctype = json.dumps({"error": "앱 서버가 꺼져 있어요(10분 안에 다시 켜짐)"}, ensure_ascii=False).encode(), 502, "application/json; charset=utf-8"
+        self.send(code, body, ctype)
+
     def do_POST(self):
         """앱에서 입력 받기: pages.json 의 "api": 스크립트 경로 가 있는 앱만. POST /<id>/api/<이름> (본문 JSON)
         → python -I -X utf8 <스크립트> <이름>, 본문은 stdin, 답은 그 스크립트의 stdout(JSON).
@@ -177,6 +194,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(302, Location=f"/{id_}/")
             if rest == "app.webmanifest":
                 return self.send(200, manifest(a).encode(), "application/manifest+json")
+            if a.get("proxy") and rest.startswith("api/"):    # 제 서버가 있는 앱(pages.json "proxy": "http://127.0.0.1:포트"): 읽기 api만 넘김
+                return self.proxy(a["proxy"], rest)
             f = find(a, rest) if rest else BASE / a["src"]
             if not f or not f.is_file():
                 return self.send(404, "없는 파일이야".encode())

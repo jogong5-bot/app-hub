@@ -1,6 +1,7 @@
 """만든 HTML 페이지를 집 PC 웹앱으로 올림(사용자 결정 12/10, 토큰 0). 주소가 바로 열리고, 모아보기에도 들어감.
 
-  python -I add.py <페이지.html> --id <영어-짧은-이름> [--name 제목] [--emoji 🎂] [--desc "한 줄"] [--hidden]
+  python -I add.py <페이지.html> --id <영어-짧은-이름> [--name 제목] [--emoji 🎂] [--desc "한 줄"] [--hidden] [--proxy http://127.0.0.1:포트]
+- 제 서버가 있는 앱은 --proxy: 페이지가 상대 주소 api/... 로 부르면 그 서버로 넘겨 줌(휴대폰에서도 됨).
 - 한 번만 하면 됨. 그 뒤로는 그 HTML 파일만 고치면 바로 반영.
 - 모아보기 목록(제목·설명)은 공개 페이지라, 제목도 보이면 곤란한 것은 --hidden(목록에 안 넣고 주소만).
 - 파일은 프로젝트 폴더 안에 둘 것(임시폴더는 지워짐). 같은 폴더의 그림·영상도 같이 열림.
@@ -29,6 +30,7 @@ def main():
     ap.add_argument("--emoji", default="📄")
     ap.add_argument("--desc", default="")
     ap.add_argument("--hidden", action="store_true")
+    ap.add_argument("--proxy", help="http://127.0.0.1:포트 — GET <주소>/api/... 를 이 서버로")
     o = ap.parse_args()
 
     f = Path(o.file).resolve()
@@ -45,7 +47,11 @@ def main():
         sys.exit(f"'{o.id}' 는 다른 페이지가 쓰고 있어요. 다른 --id 로.")
     m = re.search(r"<title>([^<]+)</title>", f.read_text(encoding="utf-8-sig"), re.I)
     name = o.name or (html.unescape(m[1]).strip() if m else o.id)
+    if o.proxy and not re.fullmatch(r"http://127\.0\.0\.1:\d{2,5}", o.proxy):
+        sys.exit("--proxy 는 http://127.0.0.1:포트 (이 PC 안 서버만)")
     pages[o.id] = {**pages.get(o.id, {}), "src": src, "name": name, "emoji": o.emoji, "desc": o.desc, "hidden": o.hidden}
+    if o.proxy:
+        pages[o.id]["proxy"] = o.proxy
     tmp = PAGES.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(pages, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(PAGES)
