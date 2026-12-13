@@ -1,0 +1,21 @@
+{
+  "name": "옷장 정리판",
+  "short_name": "옷장 정리판",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#B23A48",
+  "theme_color": "#B23A48",
+  "icons": [
+    {
+      "src": "../../icons/wardrobe-tidy-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/wardrobe-tidy-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

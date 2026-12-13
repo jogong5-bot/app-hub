@@ -7,6 +7,18 @@
   },
   "apps": [
     {
+      "id": "wardrobe-tidy",
+      "name": "옷장 정리판",
+      "emoji": "🧹",
+      "color": "#B23A48",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/wardrobe-tidy/",
+      "desc": "옷장 앱 기능 정리 제안",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-14T00:12"
+    },
+    {
       "id": "books",
       "name": "책 이어보기",
       "emoji": "📖",
