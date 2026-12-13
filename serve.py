@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parent
 BASE = ROOT.parent                    # orca/projects
 HOST, PORT = "100.72.175.24", 8801    # 이 주소로만 열어 Tailscale 밖에서는 안 보임
 HUB = "https://jogong5-bot.github.io/app-hub/"
+# 12/13 보안 주소(https): 테일스케일 serve 가 https://home.tail3784cb.ts.net:8443 → 127.0.0.1:8801 로 넘김(브라우저 위치 쓰려면 https 필요).
+# 테일스케일은 제 100.x 주소로 되돌아오지 못해 127.0.0.1 에도 같이 엶(밖에서는 안 보임). 끄기: tailscale serve --https=8443 off
+TS_HOST = "home.tail3784cb.ts.net:8443"
 MEDIA = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".mp4", ".webm", ".mp3", ".m4a"}
 
 
@@ -144,8 +147,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(413, "너무 커".encode())
             body = self.rfile.read(n) if n else b"{}"
             here = f"{HOST}:{self.server.server_port}"
-            if (self.headers.get("Host") != here or not (self.headers.get("Content-Type") or "").startswith("application/json")
-                    or self.headers.get("Origin") not in (None, f"http://{here}")):
+            ok = {here: f"http://{here}", TS_HOST: f"https://{TS_HOST}", f"127.0.0.1:{self.server.server_port}": None}
+            host = self.headers.get("Host")
+            if (host not in ok or not (self.headers.get("Content-Type") or "").startswith("application/json")
+                    or self.headers.get("Origin") not in (None, ok[host])):
                 return self.send(403, "거절".encode())
             r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(BASE / a["api"]), m[2]], input=body,
                                capture_output=True, timeout=60, cwd=BASE / a["api"].split("/")[0],
@@ -200,4 +205,7 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else PORT
     ThreadingHTTPServer.allow_reuse_address = False   # 두 개가 같이 켜지지 않게
     ThreadingHTTPServer.daemon_threads = True
-    ThreadingHTTPServer((HOST, port), Handler).serve_forever()
+    main = ThreadingHTTPServer((HOST, port), Handler)
+    import threading
+    threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever, daemon=True).start()
+    main.serve_forever()
