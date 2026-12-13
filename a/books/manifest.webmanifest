@@ -1,0 +1,21 @@
+{
+  "name": "책 이어보기",
+  "short_name": "책 이어보기",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#6D4AA8",
+  "theme_color": "#6D4AA8",
+  "icons": [
+    {
+      "src": "../../icons/books-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/books-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

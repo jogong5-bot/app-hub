@@ -7,6 +7,18 @@
   },
   "apps": [
     {
+      "id": "books",
+      "name": "책 이어보기",
+      "emoji": "📖",
+      "color": "#6D4AA8",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/books/",
+      "desc": "고전 영어 원문 + 한글 풀이",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-13T23:54"
+    },
+    {
       "id": "wardrobe",
       "name": "내 옷장",
       "emoji": "👕",
