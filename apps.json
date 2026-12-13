@@ -7,6 +7,18 @@
   },
   "apps": [
     {
+      "id": "wardrobe-menu",
+      "name": "옷장 메뉴안",
+      "emoji": "📱",
+      "color": "#6D4AA8",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8801/wardrobe-menu/",
+      "desc": "옷장 앱 메뉴 모양 세 가지",
+      "project": "자동",
+      "status": "active",
+      "added": "2026-12-14T00:18"
+    },
+    {
       "id": "wardrobe-tidy",
       "name": "옷장 정리판",
       "emoji": "🧹",
