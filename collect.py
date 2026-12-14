@@ -134,7 +134,7 @@ def main():
     local = LOCAL / "pages.json"       # add.py로 올린 집 PC 웹앱
     for id_, p in (json.loads(local.read_text(encoding="utf-8")) if local.exists() else {}).items():
         url = f"http://100.72.175.24:8801/{id_}/"
-        if not p.get("hidden") and url.rstrip("/") not in known and url not in seen:
+        if not p.get("hidden") and url.rstrip("/") not in known and url not in seen and id_ not in {a["id"] for a in apps}:   # 12/14 https로 바꾼 앱(my-schedule) 다시 안 넣게
             added.append(entry(id_, p["name"], p.get("emoji") or "📄", "homepc", url, p.get("desc") or f"{today}에 만든 페이지"))
 
     for e in added:                    # 같은 종류 맨 앞에
