@@ -98,8 +98,8 @@
       "color": "#D1406F",
       "kind": "web",
       "url": "https://jogong5-bot.github.io/dumbbell-log/",
-      "desc": "12/11에 만든 웹앱",
-      "project": "자동",
+      "desc": "지인에게 보낼 운동 기록 시험판",
+      "project": "appstore-app",
       "status": "active",
       "added": "2026-12-11T19:23"
     },
@@ -296,6 +296,18 @@
       "added": "2026-12-07T19:50"
     },
     {
+      "id": "projects-work",
+      "name": "회사 프로젝트 탭",
+      "emoji": "🏫",
+      "color": "#2F5D8A",
+      "kind": "homepc",
+      "url": "http://100.72.175.24:8800/work",
+      "desc": "학원·회사 프로젝트만 보는 프로젝트 탭",
+      "project": "team-view",
+      "status": "active",
+      "added": "2026-12-14T12:56"
+    },
+    {
       "id": "projects",
       "name": "프로젝트 탭",
       "emoji": "🗂️",
@@ -316,8 +328,9 @@
       "url": "http://100.72.175.24:8790/",
       "desc": "지금 돌고 있는 작업·탭 보기",
       "project": "team-view",
-      "status": "active",
-      "added": "2026-12-12T15:00"
+      "status": "archive",
+      "added": "2026-12-12T15:00",
+      "archive_reason": "12/10에 8790 화면이 없어지고 프로젝트 탭으로 넘어감(겹침)"
     },
     {
       "id": "mine",
@@ -352,8 +365,9 @@
       "url": "http://100.72.175.24:8801/eve-cake/",
       "desc": "12/24 크리스마스 케이크 후보 비교",
       "project": "buy-reminder",
-      "status": "active",
-      "added": "2026-12-10T15:38"
+      "status": "archive",
+      "added": "2026-12-10T15:38",
+      "archive_reason": "케이크 정함 — 찾는 시간은 내 일정에"
     },
     {
       "id": "xmas-dinner-v2",
@@ -364,8 +378,9 @@
       "url": "http://100.72.175.24:8801/xmas-dinner-v2/",
       "desc": "12/25 저녁 후보 세 곳 비교",
       "project": "buy-reminder",
-      "status": "active",
-      "added": "2026-12-10T14:24"
+      "status": "archive",
+      "added": "2026-12-10T14:24",
+      "archive_reason": "12/25 저녁 정함 — 내 일정에 들어감"
     },
     {
       "id": "bank-setup",
@@ -388,8 +403,9 @@
       "url": "http://100.72.175.24:8801/chiikawa-9090/",
       "desc": "9090 × 치이카와 2탄 후보 고르기",
       "project": "buy-reminder",
-      "status": "active",
-      "added": "2026-12-07T22:48"
+      "status": "archive",
+      "added": "2026-12-07T22:48",
+      "archive_reason": "살 것 고름 — 판매·마감 날짜는 내 일정에"
     },
     {
       "id": "home-reset",
@@ -424,8 +440,9 @@
       "url": "http://100.72.175.24:8801/low-token/",
       "desc": "PC가 알아서 돌릴 작은 작업 후보 모음",
       "project": "low-token-jobs",
-      "status": "active",
-      "added": "2026-12-05T18:58"
+      "status": "archive",
+      "added": "2026-12-05T18:58",
+      "archive_reason": "무인 작업 후보 고르기 끝(12/06)"
     },
     {
       "id": "reels-first3",
