@@ -27,6 +27,7 @@ HUB = "https://jogong5-bot.github.io/app-hub/"
 # 12/13 보안 주소(https): 테일스케일 serve 가 https://home.tail3784cb.ts.net:8443 → 127.0.0.1:8801 로 넘김(브라우저 위치 쓰려면 https 필요).
 # 테일스케일은 제 100.x 주소로 되돌아오지 못해 127.0.0.1 에도 같이 엶(밖에서는 안 보임). 끄기: tailscale serve --https=8443 off
 TS_HOST = "home.tail3784cb.ts.net:8443"
+CROSS = {"https://tokyo-c0b420.pages.dev": {"my-schedule/api/here"}}   # 다른 사이트가 보내도 되는 곳(12/14 도쿄 앱 위치)
 MEDIA = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".mp4", ".webm", ".mp3", ".m4a"}
 
 
@@ -166,14 +167,17 @@ class Handler(BaseHTTPRequestHandler):
             here = f"{HOST}:{self.server.server_port}"
             ok = {here: f"http://{here}", TS_HOST: f"https://{TS_HOST}", f"127.0.0.1:{self.server.server_port}": None}
             host = self.headers.get("Host")
-            if (host not in ok or not (self.headers.get("Content-Type") or "").startswith("application/json")
-                    or self.headers.get("Origin") not in (None, ok[host])):
+            origin = self.headers.get("Origin")
+            # 12/14 도쿄 여행 앱(공개 사이트)이 내 위치만 보냄: 이 주소·이 api 하나만, 글 형식(text/plain)이라 미리 묻기(preflight) 없음
+            cross = origin in CROSS and path in CROSS[origin] and host == TS_HOST
+            if not cross and (host not in ok or not (self.headers.get("Content-Type") or "").startswith("application/json")
+                    or origin not in (None, ok[host])):
                 return self.send(403, "거절".encode())
             r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(BASE / a["api"]), m[2]], input=body,
                                capture_output=True, timeout=60, cwd=BASE / a["api"].split("/")[0],
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             out = r.stdout.strip() or json.dumps({"ok": False, "msg": "답 없음"}).encode()
-            self.send(200, out, "application/json; charset=utf-8")
+            self.send(200, out, "application/json; charset=utf-8", **({"Access-Control-Allow-Origin": origin} if cross else {}))
         except (BrokenPipeError, ConnectionError):
             pass
         except Exception as e:
