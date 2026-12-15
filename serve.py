@@ -44,7 +44,7 @@ def mine():
     groups = {}
     for a in apps().values():
         f = BASE / a["src"]
-        if a.get("hidden") and f.is_file():
+        if a.get("hidden") and not a.get("desk_only") and f.is_file():
             g = a["src"].split("/")[0]
             groups.setdefault(GROUP.get(g, g), []).append((f.stat().st_mtime, a))
     rows = []
