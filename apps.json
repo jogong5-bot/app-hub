@@ -303,7 +303,7 @@
       "kind": "homepc",
       "url": "http://100.72.175.24:8800/work",
       "desc": "학원·회사 프로젝트만 보는 프로젝트 탭",
-      "project": "team-view",
+      "project": "claude.md",
       "status": "active",
       "added": "2026-12-14T12:56"
     },
@@ -315,7 +315,7 @@
       "kind": "homepc",
       "url": "http://100.72.175.24:8800",
       "desc": "네가 할 일과 클로드가 할 일을 프로젝트별로 보기",
-      "project": "team-view",
+      "project": "claude.md",
       "status": "active",
       "added": "2026-12-10T17:02"
     },
@@ -327,7 +327,7 @@
       "kind": "homepc",
       "url": "http://100.72.175.24:8790/",
       "desc": "지금 돌고 있는 작업·탭 보기",
-      "project": "team-view",
+      "project": "claude.md",
       "status": "archive",
       "added": "2026-12-12T15:00",
       "archive_reason": "12/10에 8790 화면이 없어지고 프로젝트 탭으로 넘어감(겹침)"
