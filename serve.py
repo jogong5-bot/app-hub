@@ -36,7 +36,7 @@ def apps():
     return {k: {"id": k, **v} for k, v in data.items()}
 
 GROUP = {"aca2000-auto": "학원", "buy-reminder": "일정·데이트", "toeic": "토익", "ootd-cafe-watch": "tongue",
-         "teamview-design": "팀뷰", "appstore-app": "Dumb 앱"}
+         "claude.md": "팀뷰", "appstore-app": "Dumb 앱"}
 
 
 def mine():
