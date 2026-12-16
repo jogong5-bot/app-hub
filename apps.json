@@ -89,7 +89,7 @@
       "project": "자동",
       "status": "archive",
       "added": "2026-12-10T20:23",
-      "archive_reason": "같은 스티커 웹앱(🌐)과 중복"
+      "archive_reason": "같은 스티커 웹앱(🌐)과 중복 · 아티팩트 지움(12/16)"
     },
     {
       "id": "web-dumbbell-log",
@@ -482,7 +482,7 @@
       "desc": "12/25 저녁 식당 후보 비교",
       "project": "buy-reminder",
       "status": "archive",
-      "archive_reason": "'성탄 저녁 다시 고르기'로 새로 만들었어요",
+      "archive_reason": "'성탄 저녁 다시 고르기'로 새로 만들었어요 · 아티팩트 지움(12/16)",
       "added": "2026-12-07T19:50"
     },
     {
@@ -495,7 +495,7 @@
       "desc": "12/25 일정과 예약 결과 정리",
       "project": "buy-reminder",
       "status": "archive",
-      "archive_reason": "'내 일정'으로 옮겼어요",
+      "archive_reason": "'내 일정'으로 옮겼어요 · 아티팩트 지움(12/16)",
       "added": "2026-12-07T19:50"
     },
     {
@@ -508,7 +508,7 @@
       "desc": "둘이 보내는 크리스마스 계획",
       "project": "date-seongsin",
       "status": "archive",
-      "archive_reason": "'내 일정'으로 옮겼어요",
+      "archive_reason": "'내 일정'으로 옮겼어요 · 아티팩트 지움(12/16)",
       "added": "2026-12-07T19:50"
     },
     {
@@ -521,7 +521,7 @@
       "desc": "12/06에 찍어 둔 하오카페 화면",
       "project": "ootd-cafe-watch",
       "status": "archive",
-      "archive_reason": "하오카페 웹앱과 내용이 겹쳐요",
+      "archive_reason": "하오카페 웹앱과 내용이 겹쳐요 · 아티팩트 지움(12/16)",
       "added": "2026-12-07T19:50"
     },
     {
@@ -534,7 +534,7 @@
       "desc": "12/06에 찍어 둔 오늘의 곡",
       "project": "music-player",
       "status": "archive",
-      "archive_reason": "뮤직박스 웹앱과 내용이 겹쳐요",
+      "archive_reason": "뮤직박스 웹앱과 내용이 겹쳐요 · 아티팩트 지움(12/16)",
       "added": "2026-12-07T19:50"
     },
     {
@@ -547,7 +547,7 @@
       "desc": "12/06 데이트 코스",
       "project": "date-seongsin",
       "status": "archive",
-      "archive_reason": "지난 일정이에요 (12/06)",
+      "archive_reason": "지난 일정이에요 (12/06) · 아티팩트 지움(12/16)",
       "added": "2026-12-07T19:50"
     },
     {
@@ -560,7 +560,7 @@
       "desc": "일정 합치기 전 확인 목록",
       "project": "buy-reminder",
       "status": "archive",
-      "archive_reason": "12/09에 합치기가 끝났어요",
+      "archive_reason": "12/09에 합치기가 끝났어요 · 아티팩트 지움(12/16)",
       "added": "2026-12-10T17:02"
     }
   ]
