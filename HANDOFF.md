@@ -1,7 +1,7 @@
 # ▶ 모아보기 웹앱 다시 정리 + 회사용 프로젝트뷰 넣기 — 남은 필수 1개(12/16 22시 뒤) (12/14)
 
 ## 다음 할 일
-1. [Claude, 사용자 승인 받음 12/14 '진행해'] 보관함의 옛 claude.ai 아티팩트 8개를 claude.ai에서 지우기: apps.json에서 kind artifact·status archive인 것(art-axh8srcq·xmas-dinner·schedule·our-xmas·haocafe-snapshot·musicbox-today·seongbuk-date·merge-review). 지금 계정(yes0594)엔 없음(list 0개) → 맥스 계정(tfjm…, 주간 99%로 12/16 22:00까지 막힘)일 듯. 그 계정 채팅에서 Artifact read로 사본(design/artifact_backup_1216/)부터 받고 delete. 없으면 다른 계정 확인. 끝나면 apps.json 항목은 archive_reason에 '아티팩트 지움' 덧붙이고(collect.py가 다시 안 넣게 항목은 남김) build·커밋·push. 12/16 22:10 phone.py later 로 버튼 걸어 둠.
+1. [Claude, 사용자 승인 받음 12/14 '진행해'] 보관함의 옛 claude.ai 아티팩트 8개를 claude.ai에서 지우기: apps.json에서 kind artifact·status archive인 것(art-axh8srcq·xmas-dinner·schedule·our-xmas·haocafe-snapshot·musicbox-today·seongbuk-date·merge-review). 지금 계정(yes0594)엔 없음(list 0개) → 맥스 계정(tfjm…, 주간 99%로 12/16 22:00까지 막힘)일 듯. 그 계정 채팅에서 Artifact read로 사본(design/artifact_backup_1216/)부터 받고 delete. 없으면 다른 계정 확인. 끝나면 apps.json 항목은 archive_reason에 '아티팩트 지움' 덧붙이고(collect.py가 다시 안 넣게 항목은 남김) build·커밋·push. 12/16 사용자가 [지워] 누름 → 바로 진행. 끝나면 디스코드에 짧은 반말로 결과(지운 개수·사본 위치 빼고 쉬운 말).
 - 없음. 12/14 끝: 회사 프로젝트 탭 `projects-work` = http://100.72.175.24:8800/work (team-view live/server.py: /work 로 열면 어느 기기든 회사 PC처럼 학원 묶음만, api 는 Referer 로 구분, cde22aa). 보관 5개(team-live·eve-cake·xmas-dinner-v2·chiikawa-9090·low-token). 주소 검사: 뮤직박스 8795가 PC 켤 때 127에만 열려 안 열리던 것 → music-player 서버가 30초마다 다시 열기(ba506f2). toeic 401은 비번이라 정상. 되돌리기: 3b74eec 되돌림.
 
 ## 보류함
