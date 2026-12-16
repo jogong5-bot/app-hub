@@ -1,0 +1,82 @@
+{
+ "art-axh8srcq": {
+  "title": "예일 핫팩 스티커",
+  "description": "핫팩에 예일어학원 로고 스티커를 붙이는 순서와 예상 모습",
+  "slug": "50a8e29c-7309-480c-903b-2b3af358d730",
+  "short_url": "https://claude.ai/artifact/Axh8SRCQR7A2hUUGRggoks",
+  "live": "1796898946-4abc",
+  "created_at": "2026-12-10T10:35:46Z",
+  "updatedAt": "2026-12-10T10:35:46Z",
+  "file": "art-axh8srcq.html"
+ },
+ "xmas-dinner": {
+  "title": "성탄 저녁 고르기",
+  "description": "12/25 성탄 저녁 후보 비교: 까사페드로(예약 확정) vs 살롱순라 크리스마스 세트.",
+  "slug": "3f9c2fac-d4e3-4114-90fd-e8597b46ea12",
+  "short_url": "https://claude.ai/artifact/8rahqYe3NRUexkz7RTfWZo",
+  "live": "1796635915-1835",
+  "created_at": "2026-12-07T09:31:54Z",
+  "updatedAt": "2026-12-07T09:31:55Z",
+  "file": "xmas-dinner.html"
+ },
+ "schedule": {
+  "title": "옛 일정 비서",
+  "description": "새 일정 페이지로 옮김",
+  "slug": "90e94c87-a623-4298-ad5c-86a3590a4c67",
+  "short_url": "https://claude.ai/artifact/JtsKS8SckHMyKgBCiPGZ4a",
+  "live": "1796884760-2722",
+  "created_at": "2026-12-07T08:34:12Z",
+  "updatedAt": "2026-12-10T06:39:20Z",
+  "file": "schedule.html"
+ },
+ "our-xmas": {
+  "title": "옛 크리스마스 일정",
+  "description": "새 일정 페이지로 옮김",
+  "slug": "bb4be9e5-347c-447d-9b7a-8e44c13421ae",
+  "short_url": "https://claude.ai/artifact/Q8SBUUMe7UYrXrPDv2bZ8R",
+  "live": "1796884747-15b9",
+  "created_at": "2026-12-05T19:11:05Z",
+  "updatedAt": "2026-12-10T06:39:07Z",
+  "file": "our-xmas.html"
+ },
+ "haocafe-snapshot": {
+  "title": "하오카페 코디·장소",
+  "description": "하오카페 코디 사진(성별·바이브·아이템별, 같이 입는 것)과 장소 목록을 서버 없이 보는 보관판.",
+  "slug": "39258584-81ed-45da-b3d4-21bd7b32e81f",
+  "short_url": "https://claude.ai/artifact/84HkE12sWVjTnpvJaANpnS",
+  "live": "1796641001-4e95",
+  "created_at": "2026-12-06T05:32:56Z",
+  "updatedAt": "2026-12-07T10:56:43Z",
+  "file": "haocafe-snapshot.html"
+ },
+ "musicbox-today": {
+  "title": "뮤직박스 오늘의 곡",
+  "description": "뮤직박스가 고른 12/06 신곡·옛날 곡·틱톡 바이럴 목록.",
+  "slug": "0cafcaac-c185-43fd-be25-36608e356efb",
+  "short_url": "https://claude.ai/artifact/2Zs4epHQ7gEDvxUzJDdsF8",
+  "live": "1796535038-6296",
+  "created_at": "2026-12-06T05:30:37Z",
+  "updatedAt": "2026-12-06T05:30:38Z",
+  "file": "musicbox-today.html"
+ },
+ "seongbuk-date": {
+  "title": "옛 성수 데이트",
+  "description": "지난 일정",
+  "slug": "79a79690-8f79-4dbd-bc0a-0c77e29d64c7",
+  "short_url": "https://claude.ai/artifact/G2JU6GrKGQ87o8jfpN6FSn",
+  "live": "1796884748-677a",
+  "created_at": "2026-12-05T10:41:54Z",
+  "updatedAt": "2026-12-10T06:39:08Z",
+  "file": "seongbuk-date.html"
+ },
+ "merge-review": {
+  "title": "일정 합치기 검수",
+  "description": "개인 일정·데이트·여행을 한 프로젝트로 합치기 전, 칸별 내용과 취향 항목 넣음/뺌 검수 목록.",
+  "slug": "66f53686-025d-49bf-80d0-36ef10fd67e4",
+  "short_url": "https://claude.ai/artifact/DiPojGZ6tF691rfP5ECEsu",
+  "live": "1796824479-8ac6",
+  "created_at": "2026-12-09T13:54:39Z",
+  "updatedAt": "2026-12-09T13:54:39Z",
+  "file": "merge-review.html"
+ }
+}
