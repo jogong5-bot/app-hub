@@ -28,6 +28,7 @@ HUB = "https://jogong5-bot.github.io/app-hub/"
 # 테일스케일은 제 100.x 주소로 되돌아오지 못해 127.0.0.1 에도 같이 엶(밖에서는 안 보임). 끄기: tailscale serve --https=8443 off
 TS_HOST = "home.tail3784cb.ts.net:8443"
 CROSS = {"https://tokyo-c0b420.pages.dev": {"my-schedule/api/here"}}   # 다른 사이트가 보내도 되는 곳(12/14 도쿄 앱 위치)
+SAMPLE = {".html", ".css", ".js", ".woff", ".woff2", ".ttf", ".otf", ".pdf", ".pptx", ".docx", ".xlsx", ".csv", ".srt", ".json", ".glb", ".zip"}
 MEDIA = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".mp4", ".webm", ".mp3", ".m4a"}
 
 
@@ -109,7 +110,13 @@ def find(a, rest):
         return BASE / a["files"][rest]
     folder = (BASE / a["src"]).resolve().parent
     p = (folder / rest).resolve()
-    return p if p.suffix.lower() in MEDIA and p.is_relative_to(folder) else None
+    if not p.is_relative_to(folder):
+        return None
+    if p.suffix.lower() in MEDIA:
+        return p
+    # pages.json "samples": ["kmong/sample"] = 그 밑의 견본(페이지·PDF·문서)도 열기(12/22 승인판 견본 링크)
+    shared = any(rest.startswith(s) for s in a.get("samples", []))
+    return p if shared and p.suffix.lower() in SAMPLE else None
 
 
 class Handler(BaseHTTPRequestHandler):
