@@ -20,3 +20,4 @@
 - 안 쓰는 앱은 지우지 말고 `"status": "archive"` + `"archive_reason"`. 일부러 안 넣음: 카톡 사진(8797, 개인 사진).
 
 지난 기록: design/handoff_history_1212.md
+- 12/22 ✅ serve.py: pages.json 앱에 "samples": [경로 앞부분] 칸이 있으면 그 밑 견본(html·pdf·pptx·docx·xlsx 등)도 열어 줌(승인판 approve 에 kmong/sample·flagship·upload 설정, pages.json 백업 .collect/pages.json.bak1222sample). 서버 재시작함.
