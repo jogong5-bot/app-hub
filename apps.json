@@ -304,7 +304,8 @@
       "url": "http://100.72.175.24:8800/work",
       "desc": "학원·회사 프로젝트만 보는 프로젝트 탭",
       "project": "claude.md",
-      "status": "active",
+      "status": "archive",
+      "archive_reason": "12/23 사용자: 이제 CLI 허브만 봐서 서버를 끔",
       "added": "2026-12-14T12:56"
     },
     {
@@ -316,7 +317,8 @@
       "url": "http://100.72.175.24:8800",
       "desc": "네가 할 일과 클로드가 할 일을 프로젝트별로 보기",
       "project": "claude.md",
-      "status": "active",
+      "status": "archive",
+      "archive_reason": "12/23 사용자: 이제 CLI 허브만 봐서 서버를 끔",
       "added": "2026-12-10T17:02"
     },
     {
